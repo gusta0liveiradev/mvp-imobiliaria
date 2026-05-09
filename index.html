@@ -13,6 +13,7 @@
   --gray-300:#c9ccd2;--gray-400:#9ea2ab;--gray-500:#6b7080;--gray-600:#4a4f5e;
   --gray-700:#2e3340;--gray-800:#1a1d26;--gray-900:#0c0e12;
   --green:#00c853;--green-msg:#d9fdd3;--yellow:#ffb400;--match:#6366f1;
+  --red:#ef4444;--red-bg:#fef2f2;
   --shadow-sm:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.03);
   --shadow-md:0 4px 16px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.04);
   --shadow-lg:0 12px 40px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.04);
@@ -38,8 +39,9 @@ body.no-scroll{overflow:hidden}
 .login-sub{text-align:center;font-size:.85rem;color:var(--gray-400);margin-bottom:28px}
 .login-field{margin-bottom:16px}
 .login-field label{display:block;font-size:.78rem;font-weight:600;color:var(--gray-600);margin-bottom:5px}
-.login-field input{width:100%;padding:13px 16px;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);font-size:.88rem;font-family:var(--font);color:var(--gray-700);background:var(--white);outline:none;transition:var(--transition)}
-.login-field input:focus{border-color:var(--gray-500);box-shadow:0 0 0 3px rgba(0,0,0,.04)}
+.login-field input,.login-field select{width:100%;padding:13px 16px;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);font-size:.88rem;font-family:var(--font);color:var(--gray-700);background:var(--white);outline:none;transition:var(--transition)}
+.login-field select{appearance:none;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%239ea2ab' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center}
+.login-field input:focus,.login-field select:focus{border-color:var(--gray-500);box-shadow:0 0 0 3px rgba(0,0,0,.04)}
 .role-toggle{display:flex;gap:8px;margin-bottom:18px}
 .role-btn{flex:1;padding:12px;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);background:var(--white);font-family:var(--font);font-size:.85rem;font-weight:500;color:var(--gray-500);cursor:pointer;transition:var(--transition);text-align:center}
 .role-btn:hover{border-color:var(--gray-300)}
@@ -72,18 +74,23 @@ body.no-scroll{overflow:hidden}
 .nav-icon:hover{background:var(--gray-100);color:var(--gray-700)}
 .nav-icon.active{background:var(--gray-100);color:var(--gray-700)}
 .nav-icon .badge{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#ef4444;border:2px solid rgba(255,255,255,.82)}
+.navbar-divider{width:1px;height:24px;background:var(--gray-200);margin:0 4px}
+.mode-toggle{display:flex;background:var(--gray-100);border-radius:999px;padding:3px;gap:2px}
+.mode-btn{padding:6px 14px;border:none;border-radius:999px;background:transparent;font-family:var(--font);font-size:.75rem;font-weight:500;color:var(--gray-500);cursor:pointer;transition:var(--transition)}
+.mode-btn.active{background:var(--white);color:var(--gray-800);box-shadow:var(--shadow-sm)}
+.mode-btn:hover:not(.active){color:var(--gray-600)}
 .avatar-small{width:36px;height:36px;border-radius:50%;object-fit:cover;margin-left:4px;border:2px solid var(--gray-200);cursor:pointer;transition:var(--transition)}
 .avatar-small:hover{border-color:var(--gray-400)}
 /* LAYOUT */
 .app{display:grid;grid-template-columns:35% 38% 27%;gap:20px;padding:24px 28px;max-width:1440px;margin:0 auto;min-height:calc(100vh - 70px);align-items:start}
 .app.col-left-hidden{grid-template-columns:0 50% 27%}
+.app.seller-mode{grid-template-columns:42% 31% 27%}
 .col{display:flex;flex-direction:column;gap:20px;min-height:0}
 .col-left{overflow:hidden;transition:all .3s ease;min-width:0}
 .col-left.closed{width:0;padding:0;margin:0;opacity:0;pointer-events:none}
-/* CARD */
+/* FEATURED CARD */
 .card{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);overflow:hidden;transition:var(--transition)}
 .card:hover{box-shadow:var(--shadow-lg)}
-/* LEFT COLUMN */
 .featured-image{position:relative;height:260px;overflow:hidden;cursor:pointer}
 .featured-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.22,1,.36,1)}
 .featured-image:hover img{transform:scale(1.04)}
@@ -113,7 +120,6 @@ body.no-scroll{overflow:hidden}
 .featured-actions{margin-top:18px;display:flex;gap:8px}
 .btn-agent{flex:1;padding:12px 16px;border:none;border-radius:var(--radius-sm);background:var(--gray-800);color:var(--white);font-family:var(--font);font-size:.82rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:var(--transition)}
 .btn-agent:hover{background:var(--gray-900);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
-.btn-agent i{font-size:.85rem}
 /* FEED */
 .feed-scroll{display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 120px);overflow-y:auto;padding-right:4px}
 .feed-card{display:flex;gap:16px;background:var(--white);border-radius:var(--radius-md);padding:14px;box-shadow:var(--shadow-sm);transition:var(--transition);cursor:pointer;position:relative;border:2px solid transparent}
@@ -122,9 +128,11 @@ body.no-scroll{overflow:hidden}
 .feed-card.matched-high{border-color:var(--green);background:#f0fdf4;box-shadow:0 0 0 1px var(--green),var(--shadow-md)}
 .feed-card.hidden{display:none}
 .feed-card.active-card{border-color:var(--gray-800);box-shadow:0 0 0 2px var(--gray-800),var(--shadow-md)}
+.feed-card.seller-card{border-color:var(--gray-300);border-style:dashed}
 .match-badge{position:absolute;top:-1px;right:-1px;padding:3px 10px;border-radius:0 var(--radius-md) 0 var(--radius-sm);font-size:.62rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase;z-index:2}
 .feed-card.matched .match-badge{background:var(--match);color:white}
 .feed-card.matched-high .match-badge{background:var(--green);color:white}
+.feed-card.seller-card .match-badge{background:var(--gray-500);color:white;content:"meu"}
 .feed-img{width:110px;min-height:90px;border-radius:var(--radius-sm);object-fit:cover;flex-shrink:0;transition:transform .4s cubic-bezier(.22,1,.36,1)}
 .feed-card:hover .feed-img{transform:scale(1.03)}
 .feed-content{flex:1;display:flex;flex-direction:column;justify-content:center;min-width:0}
@@ -139,6 +147,49 @@ body.no-scroll{overflow:hidden}
 .feed-stars .empty{color:var(--gray-200)}
 .feed-empty{text-align:center;padding:48px 20px;color:var(--gray-400)}
 .feed-empty i{font-size:2rem;margin-bottom:12px;display:block}
+/* SELLER PANEL */
+.seller-panel{display:flex;flex-direction:column;gap:0;height:100%}
+.seller-panel.hidden{display:none}
+.seller-head{padding:20px 24px 16px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;justify-content:space-between}
+.seller-head h2{font-size:1.05rem;font-weight:700;letter-spacing:-.02em;color:var(--gray-800)}
+.seller-head h2 span{font-weight:400;color:var(--gray-400);font-size:.78rem}
+.seller-add-btn{padding:8px 16px;border:none;border-radius:999px;background:var(--gray-800);color:var(--white);font-family:var(--font);font-size:.75rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;transition:var(--transition)}
+.seller-add-btn:hover{background:var(--gray-900);transform:translateY(-1px)}
+.seller-list{flex:1;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.seller-item{display:flex;gap:12px;padding:12px;border-radius:var(--radius-sm);background:var(--gray-50);transition:var(--transition);cursor:pointer;border:1px solid transparent}
+.seller-item:hover{background:var(--gray-100)}
+.seller-item-img{width:60px;height:50px;border-radius:6px;object-fit:cover;flex-shrink:0}
+.seller-item-info{flex:1;min-width:0}
+.seller-item-title{font-size:.8rem;font-weight:600;color:var(--gray-700);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seller-item-price{font-size:.72rem;color:var(--gray-400)}
+.seller-item-actions{display:flex;gap:4px;align-items:center}
+.seller-item-actions button{width:28px;height:28px;border-radius:50%;border:none;background:transparent;color:var(--gray-400);cursor:pointer;font-size:.7rem;display:flex;align-items:center;justify-content:center;transition:var(--transition)}
+.seller-item-actions button:hover{background:var(--white);color:var(--gray-700)}
+.seller-item-actions .edit-btn:hover{color:var(--match)}
+.seller-item-actions .del-btn:hover{color:var(--red)}
+.seller-empty{text-align:center;padding:32px 16px;color:var(--gray-400)}
+.seller-empty i{font-size:1.6rem;display:block;margin-bottom:8px}
+.seller-empty p{font-size:.8rem}
+/* SELLER FORM */
+.seller-form-wrap{display:flex;flex-direction:column;height:100%}
+.seller-form-head{padding:20px 24px 16px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;gap:12px}
+.seller-form-head button{width:32px;height:32px;border-radius:50%;border:none;background:var(--gray-100);color:var(--gray-500);cursor:pointer;font-size:.8rem;display:flex;align-items:center;justify-content:center;transition:var(--transition)}
+.seller-form-head button:hover{background:var(--gray-200);color:var(--gray-700)}
+.seller-form-head h3{font-size:.95rem;font-weight:700;color:var(--gray-800)}
+.seller-form{flex:1;overflow-y:auto;padding:20px 24px 24px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:.72rem;font-weight:600;color:var(--gray-600);margin-bottom:4px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:10px 13px;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);font-size:.82rem;font-family:var(--font);color:var(--gray-700);background:var(--white);outline:none;transition:var(--transition)}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gray-500);box-shadow:0 0 0 3px rgba(0,0,0,.04)}
+.form-group textarea{resize:vertical;min-height:70px}
+.form-group select{appearance:none;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%239ea2ab' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center}
+.form-actions{display:flex;gap:8px;margin-top:4px}
+.form-actions button{flex:1;padding:11px;border-radius:var(--radius-sm);font-family:var(--font);font-size:.82rem;font-weight:600;cursor:pointer;transition:var(--transition);border:none}
+.form-save{background:var(--gray-800);color:var(--white)}
+.form-save:hover{background:var(--gray-900);transform:translateY(-1px)}
+.form-cancel{background:var(--gray-100);color:var(--gray-500)}
+.form-cancel:hover{background:var(--gray-200)}
 /* CHAT */
 .chat-card{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);display:flex;flex-direction:column;height:calc(100vh - 120px);overflow:hidden;position:relative}
 .chat-view{display:flex;flex-direction:column;height:100%}
@@ -151,11 +202,6 @@ body.no-scroll{overflow:hidden}
 .chat-header-name .chat-tag{font-weight:400;color:var(--gray-400);font-size:.65rem}
 .chat-header-status{font-size:.68rem;color:var(--green);font-weight:500}
 .chat-header-status::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:4px;vertical-align:middle}
-.chat-header-status.offline{color:var(--gray-400)}
-.chat-header-status.offline::before{background:var(--gray-300)}
-.chat-header-actions{display:flex;gap:2px}
-.chat-header-actions button{width:32px;height:32px;border-radius:50%;border:none;background:transparent;color:var(--gray-400);cursor:pointer;font-size:.9rem;transition:var(--transition)}
-.chat-header-actions button:hover{background:var(--gray-100);color:var(--gray-600)}
 .chat-messages{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
 .chat-date{text-align:center;font-size:.68rem;color:var(--gray-400);margin:4px 0 8px}
 .msg{max-width:88%;padding:11px 15px;border-radius:18px;font-size:.83rem;line-height:1.5;animation:msgIn .25s ease}
@@ -172,7 +218,7 @@ body.no-scroll{overflow:hidden}
 .chat-input::placeholder{color:var(--gray-400)}
 .chat-send{width:40px;height:40px;border-radius:50%;border:none;background:var(--gray-800);color:var(--white);font-size:.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--transition);flex-shrink:0}
 .chat-send:hover{background:var(--gray-900);transform:scale(1.05)}
-/* CONVERSATION LIST */
+/* CONVERSATIONS */
 .chat-conversations{display:flex;flex-direction:column;height:100%}
 .chat-conv-header{padding:18px 20px 14px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
 .chat-conv-header h3{font-size:.95rem;font-weight:700;color:var(--gray-800);letter-spacing:-.02em}
@@ -186,7 +232,6 @@ body.no-scroll{overflow:hidden}
 .conv-name .conv-badge{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-left:6px;vertical-align:middle}
 .conv-last{font-size:.72rem;color:var(--gray-400);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 .conv-time{font-size:.62rem;color:var(--gray-300);flex-shrink:0}
-.conv-unread{width:18px;height:18px;border-radius:50%;background:var(--gray-800);color:var(--white);font-size:.6rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 /* MODAL REVIEWS */
 .modal-overlay{position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .3s ease}
 .modal-overlay.open{opacity:1;visibility:visible}
@@ -213,15 +258,170 @@ body.no-scroll{overflow:hidden}
 /* TOAST */
 .toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--gray-800);color:var(--white);padding:14px 28px;border-radius:999px;font-size:.85rem;font-weight:500;box-shadow:var(--shadow-lg);opacity:0;transition:all .4s ease;z-index:10000;pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-/* RESPONSIVE */
-@media(max-width:1100px){.app{grid-template-columns:1fr 1fr;padding:20px}.col-right{display:none}}
+
+/* ─── MOBILE BOTTOM NAV ─── */
+.mobile-bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:9997;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--gray-100);padding:6px 0 env(safe-area-inset-bottom,4px);justify-content:space-around;align-items:center}
+.mobile-bottom-nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border:none;background:transparent;color:var(--gray-400);font-family:var(--font);cursor:pointer;transition:var(--transition);font-size:.6rem;font-weight:500}
+.mobile-bottom-nav button i{font-size:1.1rem;transition:var(--transition)}
+.mobile-bottom-nav button.active{color:var(--gray-800)}
+.mobile-bottom-nav button.active i{color:var(--gray-800)}
+.mobile-bottom-nav button:hover{color:var(--gray-600)}
+.mobile-bottom-nav .mb-seller-toggle{display:none}
 @media(max-width:768px){
-  .app,.app.col-left-hidden{grid-template-columns:1fr;padding:16px;gap:16px}
-  .navbar{padding:12px 16px}.navbar-center{margin:0 12px}.brand{display:none}
-  .col-right{display:block}.chat-card{height:500px}.featured-image{height:200px}
-  .feed-img{width:90px;min-height:74px}.login-card{padding:32px 24px;margin:16px}
-  .btn-agent{font-size:.78rem;padding:10px 14px}
+  body{padding-bottom:56px}
+  .mobile-bottom-nav{display:flex}
+}
+
+/* RESPONSIVE */
+/* ─── TABLET ─── */
+@media(max-width:1100px){
+  .app,.app.seller-mode{grid-template-columns:1fr 1fr;padding:20px;gap:16px}
+  .app.col-left-hidden{grid-template-columns:0 1fr}
+  .col-right{display:none}
+  .chat-card{height:calc(50vh)}
+  .navbar{padding:12px 20px}
+  .navbar-center{max-width:400px;margin:0 16px}
+  .featured-image{height:220px}
+  .feed-img{width:100px;min-height:82px}
+}
+
+/* ─── MOBILE ─── */
+@media(max-width:768px){
+  .app,.app.col-left-hidden,.app.seller-mode{grid-template-columns:1fr;padding:12px;gap:14px}
   .app.col-left-hidden .col-left{display:none}
+  .col-left.closed{display:none}
+  .col-right{display:block}
+  .col{min-width:0}
+  .navbar{padding:10px 12px;gap:8px}
+  .navbar-left{gap:10px}
+  .navbar-center{margin:0 8px;max-width:none;flex:1}
+  .search-bar{height:40px;padding:0 14px}
+  .search-bar input{font-size:.82rem}
+  .brand,.navbar-divider,#modeDivider{display:none}
+  .mode-toggle{display:none!important}
+  .nav-icon{width:36px;height:36px;font-size:1rem}
+  .avatar-small{width:32px;height:32px}
+  .featured-card{border-radius:var(--radius-md)}
+  .featured-image{height:180px}
+  .featured-body{padding:18px 20px 22px}
+  .featured-title{font-size:1.2rem}
+  .featured-price{font-size:1.5rem}
+  .featured-desc{font-size:.82rem}
+  .featured-agent{gap:10px;margin-bottom:14px}
+  .agent-pic{width:34px;height:34px}
+  .featured-tags{gap:6px;margin-top:12px}
+  .tag{font-size:.7rem;padding:4px 10px}
+  .feat-icon-btn{width:32px;height:32px;font-size:.8rem}
+  .featured-top-actions{top:10px;left:10px;right:10px}
+  .featured-actions{margin-top:14px}
+  .btn-agent{font-size:.78rem;padding:10px 14px}
+  .chat-card{border-radius:var(--radius-md);height:520px;min-height:400px}
+  .chat-header{padding:14px 16px}
+  .chat-header-pic{width:34px;height:34px}
+  .chat-messages{padding:14px;gap:8px}
+  .msg{max-width:92%;padding:10px 13px;font-size:.8rem}
+  .chat-input-area{padding:10px 14px;gap:6px}
+  .chat-input{padding:9px 14px;font-size:.8rem}
+  .chat-send{width:38px;height:38px;font-size:.9rem}
+  .chat-conv-header{padding:14px 16px 12px}
+  .conv-item{padding:12px 16px}
+  .conv-avatar{width:36px;height:36px}
+  .feed-card{padding:12px;gap:12px;border-radius:var(--radius-sm)}
+  .feed-img{width:80px;min-height:68px;border-radius:8px}
+  .feed-title{font-size:.82rem}
+  .feed-price{font-size:.9rem}
+  .feed-location{font-size:.68rem}
+  .feed-agent-name{font-size:.65rem}
+  .feed-agent-pic{width:18px;height:18px}
+  .match-badge{font-size:.55rem;padding:2px 8px;border-radius:0 var(--radius-sm) 0 var(--radius-sm)}
+  .login-card{padding:28px 20px 32px;margin:12px;border-radius:var(--radius-lg)}
+  .login-logo{width:48px;height:48px;font-size:1.2rem}
+  .login-title{font-size:1.25rem}
+  .role-btn,.sub-role-btn{padding:10px;font-size:.8rem}
+  .login-field input{padding:11px 14px;font-size:.82rem}
+  .seller-head{padding:16px 18px 14px;flex-wrap:wrap;gap:8px}
+  .seller-head h2{font-size:.9rem}
+  .seller-add-btn{font-size:.7rem;padding:6px 12px}
+  .seller-form{padding:16px 18px 20px}
+  .seller-form-head{padding:16px 18px 14px}
+  .seller-form-head h3{font-size:.85rem}
+  .form-row{grid-template-columns:1fr;gap:0}
+  .form-group input,.form-group select,.form-group textarea{padding:9px 12px;font-size:.8rem}
+  .form-actions{flex-direction:column;gap:6px}
+  .modal-card{padding:24px 20px;margin:12px;border-radius:var(--radius-md)}
+  .modal-header h2{font-size:1rem}
+  .review-item{padding:12px 0}
+  .review-text{font-size:.78rem}
+  .stars{font-size:.65rem}
+  .feed-empty{padding:32px 16px}
+  .feed-empty i{font-size:1.5rem}
+  .seller-list{padding:8px 12px}
+  .seller-item{padding:10px;gap:10px}
+  .seller-item-img{width:48px;height:40px}
+  .seller-item-title{font-size:.75rem}
+  .seller-empty{padding:24px 12px}
+  .seller-empty i{font-size:1.3rem}
+  .seller-empty p{font-size:.75rem}
+  .toast{bottom:16px;padding:12px 20px;font-size:.8rem;max-width:90vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .agent-label{font-size:.65rem}
+  .featured-location{font-size:.8rem}
+  .featured-divider{margin-bottom:12px}
+}
+
+/* ─── SMALL PHONES ─── */
+@media(max-width:480px){
+  .app,.app.col-left-hidden,.app.seller-mode{padding:8px;gap:10px}
+  .navbar{padding:8px 10px}
+  .navbar-center{margin:0 6px}
+  .search-bar{height:36px;padding:0 10px}
+  .search-bar input{font-size:.75rem}
+  .nav-icon{width:32px;height:32px;font-size:.85rem}
+  .nav-icon .badge{width:6px;height:6px;top:5px;right:5px}
+  .avatar-small{width:28px;height:28px}
+  .featured-image{height:150px}
+  .featured-body{padding:14px 16px 18px}
+  .featured-title{font-size:1.05rem}
+  .featured-price{font-size:1.3rem}
+  .featured-desc{font-size:.78rem;line-height:1.5}
+  .featured-agent{margin-bottom:10px}
+  .feed-card{padding:10px;gap:10px}
+  .feed-img{width:70px;min-height:58px}
+  .feed-title{font-size:.78rem}
+  .feed-price{font-size:.82rem}
+  .chat-card{height:460px;min-height:340px;border-radius:var(--radius-sm)}
+  .chat-header{padding:10px 12px;gap:8px}
+  .chat-header-pic{width:30px;height:30px}
+  .chat-header-name{font-size:.78rem}
+  .chat-header-status{font-size:.62rem}
+  .chat-messages{padding:10px;gap:6px}
+  .msg{padding:8px 11px;font-size:.75rem;border-radius:14px}
+  .chat-input-area{padding:8px 10px}
+  .chat-input{padding:8px 12px;font-size:.75rem}
+  .chat-send{width:34px;height:34px;font-size:.8rem}
+  .msg-time{font-size:.5rem}
+  .login-card{padding:24px 16px 28px;margin:8px}
+  .login-logo{width:40px;height:40px;font-size:1rem}
+  .login-title{font-size:1.1rem}
+  .login-sub{font-size:.78rem;margin-bottom:20px}
+  .login-field{margin-bottom:12px}
+  .login-btn{padding:12px;font-size:.85rem}
+  .seller-add-btn{font-size:.65rem;padding:5px 10px}
+  .seller-head{padding:12px 14px 10px}
+  .seller-head h2{font-size:.82rem}
+  .seller-list{padding:6px 10px;gap:6px}
+  .seller-item{padding:8px;gap:8px}
+  .seller-item-title{font-size:.7rem}
+  .seller-item-img{width:40px;height:34px}
+  .seller-item-actions button{width:24px;height:24px;font-size:.65rem}
+  .modal-card{padding:20px 16px;margin:8px}
+  .tag{font-size:.65rem;padding:3px 8px}
+  .featured-tags{gap:4px;margin-top:8px}
+  .conv-item{padding:10px 12px}
+  .conv-avatar{width:32px;height:32px}
+  .conv-name{font-size:.75rem}
+  .conv-last{font-size:.65rem}
+  .chat-conv-header{padding:10px 12px}
+  .chat-conv-header h3{font-size:.85rem}
 }
 </style>
 </head>
@@ -232,16 +432,10 @@ body.no-scroll{overflow:hidden}
 <!-- MODAL REVIEWS -->
 <div class="modal-overlay" id="reviewsModal">
   <div class="modal-card">
-    <div class="modal-header">
-      <h2>Avaliações</h2>
-      <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
-    </div>
+    <div class="modal-header"><h2>Avaliações</h2><button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button></div>
     <div class="modal-agency">
       <img class="modal-agency-img" id="modalAgencyImg" src="" alt="">
-      <div>
-        <div class="modal-agency-name" id="modalAgencyName"></div>
-        <div class="modal-agency-rating" id="modalAgencyRating"></div>
-      </div>
+      <div><div class="modal-agency-name" id="modalAgencyName"></div><div class="modal-agency-rating" id="modalAgencyRating"></div></div>
     </div>
     <div id="modalReviewsList"></div>
   </div>
@@ -253,14 +447,8 @@ body.no-scroll{overflow:hidden}
     <div class="login-logo">V</div>
     <div class="login-title">Viva Imóveis</div>
     <div class="login-sub">Faça login na plataforma</div>
-    <div class="login-field">
-      <label>Email</label>
-      <input type="email" id="loginEmail" placeholder="seu@email.com" autocomplete="email">
-    </div>
-    <div class="login-field">
-      <label>Senha</label>
-      <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password">
-    </div>
+    <div class="login-field"><label>Email</label><input type="email" id="loginEmail" placeholder="seu@email.com"></div>
+    <div class="login-field"><label>Senha</label><input type="password" id="loginPassword" placeholder="••••••••"></div>
     <div class="login-field">
       <label>Tipo de conta</label>
       <div class="role-toggle">
@@ -268,21 +456,16 @@ body.no-scroll{overflow:hidden}
         <button class="role-btn" data-role="vendedor">Vendedor</button>
       </div>
     </div>
-    <div id="vendedorFields" style="display:none;">
+    <div id="vendedorFields" style="display:none">
       <div class="sub-role-toggle">
         <button class="sub-role-btn active" data-subrole="corretor">Corretor</button>
         <button class="sub-role-btn" data-subrole="empresa">Empresa</button>
       </div>
-      <div class="extra-field show" id="extraField">
-        <label id="extraLabel">Nº CRECI</label>
-        <input type="text" id="extraInput" placeholder="Ex: 123456">
-      </div>
+      <div class="extra-field show" id="extraField"><label id="extraLabel">Nº CRECI</label><input type="text" id="extraInput" placeholder="Ex: 123456"></div>
     </div>
     <button class="login-btn" id="loginBtn">Entrar</button>
     <div class="login-error" id="loginError"></div>
-    <div style="text-align:center;margin-top:20px">
-      <small style="color:var(--gray-300);font-size:.72rem"><i class="fas fa-shield-alt" style="margin-right:4px"></i>Seus dados estão seguros</small>
-    </div>
+    <div style="text-align:center;margin-top:20px"><small style="color:var(--gray-300);font-size:.72rem"><i class="fas fa-shield-alt" style="margin-right:4px"></i>Seus dados estão seguros</small></div>
   </div>
 </div>
 
@@ -300,6 +483,11 @@ body.no-scroll{overflow:hidden}
     </div>
   </div>
   <div class="navbar-right">
+    <div class="mode-toggle" id="sellerModeToggle" style="display:none">
+      <button class="mode-btn active" data-mode="view"><i class="fas fa-eye" style="margin-right:4px;font-size:.65rem"></i>Visualizar</button>
+      <button class="mode-btn" data-mode="manage"><i class="fas fa-pen" style="margin-right:4px;font-size:.65rem"></i>Gerenciar</button>
+    </div>
+    <div class="navbar-divider" id="modeDivider" style="display:none"></div>
     <button class="nav-icon" id="navRobot" title="Assistente IA"><i class="fas fa-robot"></i></button>
     <button class="nav-icon" id="navBell" title="Notificações"><i class="far fa-bell"></i><span class="badge"></span></button>
     <button class="nav-icon" id="navChat" title="Conversas"><i class="far fa-comment-dots"></i></button>
@@ -312,22 +500,21 @@ body.no-scroll{overflow:hidden}
 
   <!-- LEFT -->
   <div class="col col-left" id="colLeft">
-    <div class="card featured-card">
+    <!-- Featured Card (buyer view / seller view mode) -->
+    <div class="card featured-card" id="featuredCard">
       <div class="featured-image">
         <div class="featured-top-actions">
-          <div class="featured-left-actions">
-            <button class="feat-icon-btn close-btn" id="closeLeftBtn" title="Fechar"><i class="fas fa-times"></i></button>
-          </div>
+          <div class="featured-left-actions"><button class="feat-icon-btn close-btn" id="closeLeftBtn" title="Fechar"><i class="fas fa-times"></i></button></div>
           <div class="featured-right-actions">
             <button class="feat-icon-btn share-btn" id="shareBtn" title="Compartilhar"><i class="fas fa-share-alt"></i></button>
             <button class="feat-icon-btn fav-btn" title="Favoritar"><i class="far fa-heart"></i></button>
           </div>
         </div>
-        <img id="featuredImg" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=520&fit=crop" alt="Casa">
+        <img id="featuredImg" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=520&fit=crop" alt="">
       </div>
       <div class="featured-body">
         <div class="featured-agent">
-          <img class="agent-pic" id="featuredAgentPic" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=80&h=80&fit=crop" alt="Agente">
+          <img class="agent-pic" id="featuredAgentPic" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=80&h=80&fit=crop" alt="">
           <div class="agent-info">
             <div class="agent-name" id="featuredAgentName">Studio Três Arquitetura</div>
             <div class="agent-label" id="featuredAgentLabel">Imobiliária parceira</div>
@@ -340,12 +527,79 @@ body.no-scroll{overflow:hidden}
         <div class="featured-location" id="featuredLocation"><i class="fas fa-map-pin"></i> Amparo, São Paulo, Brasil</div>
         <div class="featured-price" id="featuredPrice">R$ 670.000,00</div>
         <div class="featured-divider"></div>
-        <p class="featured-desc" id="featuredDesc">Linda casa em condomínio fechado com 280m² de área construída...</p>
-        <div class="featured-tags" id="featuredTags">
-          <span class="tag">280 m²</span><span class="tag">4 quartos</span><span class="tag">2 suítes</span><span class="tag">Piscina</span><span class="tag">Condomínio</span>
+        <p class="featured-desc" id="featuredDesc">Linda casa em condomínio fechado...</p>
+        <div class="featured-tags" id="featuredTags"><span class="tag">280 m²</span><span class="tag">4 quartos</span><span class="tag">2 suítes</span><span class="tag">Piscina</span><span class="tag">Condomínio</span></div>
+        <div class="featured-actions"><button class="btn-agent" id="btnTalkToAgent"><i class="fas fa-comment"></i> Falar com corretor</button></div>
+      </div>
+    </div>
+
+    <!-- Seller Panel -->
+    <div class="card seller-panel hidden" id="sellerPanel">
+      <!-- List -->
+      <div id="sellerListView">
+        <div class="seller-head">
+          <h2>Meus Imóveis <span id="sellerCount"></span></h2>
+          <button class="seller-add-btn" id="sellerAddBtn"><i class="fas fa-plus"></i>Adicionar</button>
         </div>
-        <div class="featured-actions">
-          <button class="btn-agent" id="btnTalkToAgent"><i class="fas fa-comment"></i> Falar com corretor</button>
+        <div class="seller-list" id="sellerList"></div>
+      </div>
+      <!-- Form -->
+      <div id="sellerFormView" style="display:none">
+        <div class="seller-form-head">
+          <button id="sellerFormBack"><i class="fas fa-arrow-left"></i></button>
+          <h3 id="sellerFormTitle">Novo Imóvel</h3>
+        </div>
+        <div class="seller-form">
+          <div class="form-group">
+            <label>Tipo</label>
+            <select id="sfTipo"><option value="casa">Casa</option><option value="apartamento">Apartamento</option><option value="cobertura">Cobertura</option><option value="kitnet">Kitnet</option><option value="terreno">Terreno</option><option value="comercial">Comercial</option></select>
+          </div>
+          <div class="form-group">
+            <label>Título do anúncio</label>
+            <input type="text" id="sfTitulo" placeholder="Ex: Casa para venda, 3 quartos">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Localização</label>
+              <input type="text" id="sfLocal" placeholder="Ex: Campinas - SP">
+            </div>
+            <div class="form-group">
+              <label>Preço (R$)</label>
+              <input type="number" id="sfPreco" placeholder="Ex: 350000">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Quartos</label>
+              <input type="number" id="sfQuartos" placeholder="0">
+            </div>
+            <div class="form-group">
+              <label>Suítes</label>
+              <input type="number" id="sfSuites" placeholder="0">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Área (m²)</label>
+              <input type="number" id="sfArea" placeholder="Ex: 100">
+            </div>
+            <div class="form-group">
+              <label>URL da Imagem</label>
+              <input type="text" id="sfImagem" placeholder="https://...">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Descrição</label>
+            <textarea id="sfDesc" rows="3" placeholder="Descreva o imóvel..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Tags (separadas por vírgula)</label>
+            <input type="text" id="sfTags" placeholder="Ex: 3 quartos, condomínio, piscina">
+          </div>
+          <div class="form-actions">
+            <button class="form-cancel" id="sfCancel">Cancelar</button>
+            <button class="form-save" id="sfSave">Salvar Imóvel</button>
+          </div>
         </div>
       </div>
     </div>
@@ -354,153 +608,45 @@ body.no-scroll{overflow:hidden}
   <!-- CENTER -->
   <div class="col col-center">
     <div class="feed-scroll" id="feedScroll">
-      <div class="feed-card" data-id="0">
-        <div class="match-badge">match</div>
-        <img class="feed-img" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=220&h=180&fit=crop" alt="Apartamento">
-        <div class="feed-content">
-          <div class="feed-agent">
-            <img class="feed-agent-pic" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=44&h=44&fit=crop" alt="A">
-            <span class="feed-agent-name">Lar Imóveis</span>
-          </div>
-          <div class="feed-title">Apartamento 2 quartos com vista</div>
-          <div class="feed-location">Centro, Campinas - SP</div>
-          <div class="feed-bottom">
-            <span class="feed-price">R$ 320.000</span>
-            <div class="feed-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star empty"></i></div>
-          </div>
-        </div>
-      </div>
-      <div class="feed-card" data-id="1">
-        <div class="match-badge">match</div>
-        <img class="feed-img" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=220&h=180&fit=crop" alt="Cobertura">
-        <div class="feed-content">
-          <div class="feed-agent">
-            <img class="feed-agent-pic" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=44&h=44&fit=crop" alt="A">
-            <span class="feed-agent-name">Porta Aberta</span>
-          </div>
-          <div class="feed-title">Cobertura duplex 3 suítes</div>
-          <div class="feed-location">Alphaville, Barueri - SP</div>
-          <div class="feed-bottom">
-            <span class="feed-price">R$ 890.000</span>
-            <div class="feed-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-          </div>
-        </div>
-      </div>
-      <div class="feed-card" data-id="2">
-        <div class="match-badge">match</div>
-        <img class="feed-img" src="https://images.unsplash.com/photo-1600566753376-12c8ab7a75b3?w=220&h=180&fit=crop" alt="Sala comercial">
-        <div class="feed-content">
-          <div class="feed-agent">
-            <img class="feed-agent-pic" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=44&h=44&fit=crop" alt="A">
-            <span class="feed-agent-name">Chave Nova</span>
-          </div>
-          <div class="feed-title">Sala comercial 80m² centro</div>
-          <div class="feed-location">Cambuí, Campinas - SP</div>
-          <div class="feed-bottom">
-            <span class="feed-price">R$ 180.000</span>
-            <div class="feed-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="fas fa-star empty"></i></div>
-          </div>
-        </div>
-      </div>
-      <div class="feed-card" data-id="3">
-        <div class="match-badge">match</div>
-        <img class="feed-img" src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=220&h=180&fit=crop" alt="Terreno">
-        <div class="feed-content">
-          <div class="feed-agent">
-            <img class="feed-agent-pic" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=44&h=44&fit=crop" alt="A">
-            <span class="feed-agent-name">Casa & Cia</span>
-          </div>
-          <div class="feed-title">Terreno 500m² loteamento novo</div>
-          <div class="feed-location">Paulínia - SP</div>
-          <div class="feed-bottom">
-            <span class="feed-price">R$ 250.000</span>
-            <div class="feed-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
-          </div>
-        </div>
-      </div>
-      <div class="feed-card" data-id="4">
-        <div class="match-badge">match</div>
-        <img class="feed-img" src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=220&h=180&fit=crop" alt="Casa condomínio">
-        <div class="feed-content">
-          <div class="feed-agent">
-            <img class="feed-agent-pic" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=44&h=44&fit=crop" alt="A">
-            <span class="feed-agent-name">Studio Três</span>
-          </div>
-          <div class="feed-title">Casa em condomínio 3 quartos</div>
-          <div class="feed-location">Jaguariúna - SP</div>
-          <div class="feed-bottom">
-            <span class="feed-price">R$ 520.000</span>
-            <div class="feed-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star empty"></i></div>
-          </div>
-        </div>
-      </div>
-      <div class="feed-card" data-id="5">
-        <div class="match-badge">match</div>
-        <img class="feed-img" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=220&h=180&fit=crop" alt="Kitnet">
-        <div class="feed-content">
-          <div class="feed-agent">
-            <img class="feed-agent-pic" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=44&h=44&fit=crop" alt="A">
-            <span class="feed-agent-name">Lar Imóveis</span>
-          </div>
-          <div class="feed-title">Kitnet mobiliada centro</div>
-          <div class="feed-location">Centro, Amparo - SP</div>
-          <div class="feed-bottom">
-            <span class="feed-price">R$ 95.000</span>
-            <div class="feed-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-          </div>
-        </div>
-      </div>
+      <div class="feed-card" data-id="0"><div class="match-badge">match</div><img class="feed-img" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=220&h=180&fit=crop" alt=""><div class="feed-content"><div class="feed-agent"><img class="feed-agent-pic" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=44&h=44&fit=crop" alt=""><span class="feed-agent-name">Lar Imóveis</span></div><div class="feed-title">Apartamento 2 quartos com vista</div><div class="feed-location">Centro, Campinas - SP</div><div class="feed-bottom"><span class="feed-price">R$ 320.000</span><div class="feed-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star empty"></i></div></div></div></div>
+      <div class="feed-card" data-id="1"><div class="match-badge">match</div><img class="feed-img" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=220&h=180&fit=crop" alt=""><div class="feed-content"><div class="feed-agent"><img class="feed-agent-pic" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=44&h=44&fit=crop" alt=""><span class="feed-agent-name">Porta Aberta</span></div><div class="feed-title">Cobertura duplex 3 suítes</div><div class="feed-location">Alphaville, Barueri - SP</div><div class="feed-bottom"><span class="feed-price">R$ 890.000</span><div class="feed-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div></div>
+      <div class="feed-card" data-id="2"><div class="match-badge">match</div><img class="feed-img" src="https://images.unsplash.com/photo-1600566753376-12c8ab7a75b3?w=220&h=180&fit=crop" alt=""><div class="feed-content"><div class="feed-agent"><img class="feed-agent-pic" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=44&h=44&fit=crop" alt=""><span class="feed-agent-name">Chave Nova</span></div><div class="feed-title">Sala comercial 80m² centro</div><div class="feed-location">Cambuí, Campinas - SP</div><div class="feed-bottom"><span class="feed-price">R$ 180.000</span><div class="feed-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="fas fa-star empty"></i></div></div></div></div>
+      <div class="feed-card" data-id="3"><div class="match-badge">match</div><img class="feed-img" src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=220&h=180&fit=crop" alt=""><div class="feed-content"><div class="feed-agent"><img class="feed-agent-pic" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=44&h=44&fit=crop" alt=""><span class="feed-agent-name">Casa & Cia</span></div><div class="feed-title">Terreno 500m² loteamento novo</div><div class="feed-location">Paulínia - SP</div><div class="feed-bottom"><span class="feed-price">R$ 250.000</span><div class="feed-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div></div></div></div>
+      <div class="feed-card" data-id="4"><div class="match-badge">match</div><img class="feed-img" src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=220&h=180&fit=crop" alt=""><div class="feed-content"><div class="feed-agent"><img class="feed-agent-pic" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=44&h=44&fit=crop" alt=""><span class="feed-agent-name">Studio Três</span></div><div class="feed-title">Casa em condomínio 3 quartos</div><div class="feed-location">Jaguariúna - SP</div><div class="feed-bottom"><span class="feed-price">R$ 520.000</span><div class="feed-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star empty"></i></div></div></div></div>
+      <div class="feed-card" data-id="5"><div class="match-badge">match</div><img class="feed-img" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=220&h=180&fit=crop" alt=""><div class="feed-content"><div class="feed-agent"><img class="feed-agent-pic" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=44&h=44&fit=crop" alt=""><span class="feed-agent-name">Lar Imóveis</span></div><div class="feed-title">Kitnet mobiliada centro</div><div class="feed-location">Centro, Amparo - SP</div><div class="feed-bottom"><span class="feed-price">R$ 95.000</span><div class="feed-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div></div>
     </div>
   </div>
 
   <!-- RIGHT -->
   <div class="col col-right">
     <div class="chat-card" id="chatCard">
-      <!-- CONVERSATION LIST -->
       <div class="chat-conversations" id="chatConversations" style="display:none">
-        <div class="chat-conv-header">
-          <h3>Conversas</h3>
-        </div>
+        <div class="chat-conv-header"><h3>Conversas</h3></div>
         <div class="conv-list" id="convList">
           <div class="conv-item active" data-chat="ai">
-            <img class="conv-avatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=84&h=84&fit=crop" alt="IA">
-            <div class="conv-info">
-              <div class="conv-name">Assistente IA <span class="conv-badge"></span></div>
-              <div class="conv-last" id="convLastAi">Online · Pergunte sobre imóveis</div>
-            </div>
+            <img class="conv-avatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=84&h=84&fit=crop" alt="">
+            <div class="conv-info"><div class="conv-name">Assistente IA <span class="conv-badge"></span></div><div class="conv-last" id="convLastAi">Online · Pergunte sobre imóveis</div></div>
             <div class="conv-time">agora</div>
           </div>
           <div class="conv-item" data-chat="agent">
-            <img class="conv-avatar" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=84&h=84&fit=crop" alt="Corretor">
-            <div class="conv-info">
-              <div class="conv-name">Ana Beatriz <span style="font-weight:400;color:var(--gray-400);font-size:.7rem;">· Corretora</span></div>
-              <div class="conv-last" id="convLastAgent">Nenhuma conversa ainda</div>
-            </div>
+            <img class="conv-avatar" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=84&h=84&fit=crop" alt="">
+            <div class="conv-info"><div class="conv-name">Ana Beatriz <span style="font-weight:400;color:var(--gray-400);font-size:.7rem;">· Corretora</span></div><div class="conv-last" id="convLastAgent">Nenhuma conversa ainda</div></div>
           </div>
         </div>
       </div>
-
-      <!-- CHAT VIEW -->
       <div class="chat-view" id="chatView">
-        <div class="chat-header" id="chatHeader">
+        <div class="chat-header">
           <button class="chat-back" id="chatBack" title="Voltar"><i class="fas fa-chevron-left"></i></button>
           <img class="chat-header-pic" id="chatHeaderPic" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=80&h=80&fit=crop" alt="">
           <div class="chat-header-info">
             <div class="chat-header-name" id="chatHeaderName">Ana Beatriz <span class="chat-tag">· IA</span></div>
             <div class="chat-header-status" id="chatHeaderStatus">Online · Assistente inteligente</div>
           </div>
-          <div class="chat-header-actions">
-            <button id="chatHeaderPhone"><i class="fas fa-phone"></i></button>
-            <button><i class="fas fa-ellipsis-v"></i></button>
-          </div>
+          <div class="chat-header-actions"><button><i class="fas fa-phone"></i></button><button><i class="fas fa-ellipsis-v"></i></button></div>
         </div>
         <div class="chat-messages" id="chatMessages">
           <div class="chat-date">Hoje</div>
-          <div class="msg agent">
-            Olá! Eu sou a <strong>Ana Beatriz</strong>, assistente inteligente da Viva Imóveis. 🏡<br><br>
-            Me descreva o imóvel ideal para você — <strong>tipo, localização, quartos, preço</strong> — que eu encontro as melhores opções em tempo real!
-            <div class="msg-time">09:30</div>
-          </div>
+          <div class="msg agent">Olá! Eu sou a <strong>Ana Beatriz</strong>, assistente inteligente da Viva Imóveis. 🏡<br><br>Me descreva o imóvel ideal para você — <strong>tipo, localização, quartos, preço</strong> — que eu encontro as melhores opções em tempo real!<div class="msg-time">09:30</div></div>
         </div>
         <div class="chat-input-area">
           <input class="chat-input" id="chatInput" type="text" placeholder="Digite sua mensagem..." autocomplete="off">
@@ -509,88 +655,60 @@ body.no-scroll{overflow:hidden}
       </div>
     </div>
   </div>
-
 </div>
 
-<!-- HIDDEN SHARE INPUT -->
 <input type="text" id="shareHidden" style="position:fixed;left:-9999px;top:-9999px" readonly>
 
 <script>
 (function() {
   const properties = [
-    { id:0, type:'apartamento', title:'Apartamento 2 quartos com vista', location:'Centro, Campinas - SP', price:320000, rooms:2, suites:1, area:65,
-      tags:['vista','centro','2 quartos'], agent:'Lar Imóveis',
-      agentImg:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop',
-      img:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=520&fit=crop',
-      desc:'Apartamento arejado com 2 dormitórios, sala ampla com sacada, cozinha planejada e banheiro social. Próximo ao metrô, supermercados e farmácias. Condomínio com portaria 24h, salão de festas e academia. Ideal para casais ou pequenas famílias que buscam praticidade e conforto na região central.' },
-    { id:1, type:'cobertura', title:'Cobertura duplex 3 suítes', location:'Alphaville, Barueri - SP', price:890000, rooms:3, suites:3, area:200,
-      tags:['cobertura','duplex','luxo','3 suítes'], agent:'Porta Aberta',
-      agentImg:'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop',
-      img:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&h=520&fit=crop',
-      desc:'Cobertura duplex de alto padrão com 3 suítes, living amplo com pé-direito duplo, cozinha gourmet com ilha, piscina privativa, terraço com churrasqueira e vista panorâmica. Acabamento premium, automação residencial e 2 vagas de garagem. Melhor condomínio de Alphaville.' },
-    { id:2, type:'comercial', title:'Sala comercial 80m² centro', location:'Cambuí, Campinas - SP', price:180000, rooms:0, suites:0, area:80,
-      tags:['comercial','centro','sala'], agent:'Chave Nova',
-      agentImg:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop',
-      img:'https://images.unsplash.com/photo-1600566753376-12c8ab7a75b3?w=800&h=520&fit=crop',
-      desc:'Sala comercial no melhor ponto do Cambuí, com 80m², 2 salas, copa e banheiro. Ótima para escritórios de advocacia, consultórios ou agências. Prédio com portaria, elevador e vagas de visitante. Ponto de fácil acesso e grande fluxo de pessoas.' },
-    { id:3, type:'terreno', title:'Terreno 500m² loteamento novo', location:'Paulínia - SP', price:250000, rooms:0, suites:0, area:500,
-      tags:['terreno','loteamento','construir'], agent:'Casa & Cia',
-      agentImg:'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=80&h=80&fit=crop',
-      img:'https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=800&h=520&fit=crop',
-      desc:'Terreno plano de 500m² em loteamento novo com infraestrutura completa: água, esgoto, energia elétrica e asfalto. Localizado em região em expansão de Paulínia, próximo à rodovia e com fácil acesso ao centro. Perfeito para construir sua casa dos sonhos ou investir.' },
-    { id:4, type:'casa', title:'Casa em condomínio 3 quartos', location:'Jaguariúna - SP', price:520000, rooms:3, suites:1, area:180,
-      tags:['casa','condomínio','3 quartos','jardim'], agent:'Studio Três',
-      agentImg:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop',
-      img:'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&h=520&fit=crop',
-      desc:'Casa em condomínio fechado com 3 quartos (1 suíte), sala em L com lareira, cozinha ampla, área de serviço e jardim nos fundos. Condomínio com portaria 24h, quadra, playground e área verde. Ambiente familiar e tranquilo, ideal para quem busca qualidade de vida.' },
-    { id:5, type:'kitnet', title:'Kitnet mobiliada centro', location:'Centro, Amparo - SP', price:95000, rooms:1, suites:0, area:32,
-      tags:['kitnet','mobiliada','centro','1 quarto'], agent:'Lar Imóveis',
-      agentImg:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop',
-      img:'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=520&fit=crop',
-      desc:'Kitnet completa e mobiliada no centro de Amparo. Sala-quarto integrada com cama, sofá-cama, mesa e armário. Cozinha equipada com fogão, geladeira e micro-ondas. Banheiro com box. Ótimo para estudantes ou profissionais que buscam praticidade e localização central.' },
-    { id:99, type:'casa', title:'Casa para venda, 4 quartos, 2 banheiros', location:'Amparo, São Paulo, Brasil', price:670000, rooms:4, suites:2, area:280,
-      tags:['casa','4 quartos','piscina','condomínio','destaque'], agent:'Studio Três Arquitetura',
-      agentImg:'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=80&h=80&fit=crop',
-      img:'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=520&fit=crop',
-      desc:'Linda casa em condomínio fechado com 280m² de área construída. Sala ampla com 2 ambientes, cozinha planejada, suíte master com closet, jardim privativo com piscina e churrasqueira. Ótima localização, próxima a comércios e escolas.',
-      featured:true }
+    { id:0, type:'apartamento', title:'Apartamento 2 quartos com vista', location:'Centro, Campinas - SP', price:320000, rooms:2, suites:1, area:65, tags:['vista','centro','2 quartos'], agent:'Lar Imóveis', agentImg:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop', img:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=520&fit=crop', desc:'Apartamento arejado com 2 dormitórios, sala ampla com sacada, cozinha planejada e banheiro social. Próximo ao metrô, supermercados e farmácias. Condomínio com portaria 24h, salão de festas e academia.' },
+    { id:1, type:'cobertura', title:'Cobertura duplex 3 suítes', location:'Alphaville, Barueri - SP', price:890000, rooms:3, suites:3, area:200, tags:['cobertura','duplex','luxo','3 suítes'], agent:'Porta Aberta', agentImg:'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop', img:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&h=520&fit=crop', desc:'Cobertura duplex de alto padrão com 3 suítes, living amplo, cozinha gourmet, piscina privativa, terraço com churrasqueira e vista panorâmica.' },
+    { id:2, type:'comercial', title:'Sala comercial 80m² centro', location:'Cambuí, Campinas - SP', price:180000, rooms:0, suites:0, area:80, tags:['comercial','centro','sala'], agent:'Chave Nova', agentImg:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop', img:'https://images.unsplash.com/photo-1600566753376-12c8ab7a75b3?w=800&h=520&fit=crop', desc:'Sala comercial no melhor ponto do Cambuí, com 80m², 2 salas, copa e banheiro. Prédio com portaria e elevador.' },
+    { id:3, type:'terreno', title:'Terreno 500m² loteamento novo', location:'Paulínia - SP', price:250000, rooms:0, suites:0, area:500, tags:['terreno','loteamento','construir'], agent:'Casa & Cia', agentImg:'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=80&h=80&fit=crop', img:'https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=800&h=520&fit=crop', desc:'Terreno plano de 500m² em loteamento novo com água, esgoto, energia e asfalto.' },
+    { id:4, type:'casa', title:'Casa em condomínio 3 quartos', location:'Jaguariúna - SP', price:520000, rooms:3, suites:1, area:180, tags:['casa','condomínio','3 quartos','jardim'], agent:'Studio Três', agentImg:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop', img:'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&h=520&fit=crop', desc:'Casa em condomínio fechado com 3 quartos (1 suíte), sala em L com lareira, cozinha ampla e jardim.' },
+    { id:5, type:'kitnet', title:'Kitnet mobiliada centro', location:'Centro, Amparo - SP', price:95000, rooms:1, suites:0, area:32, tags:['kitnet','mobiliada','centro','1 quarto'], agent:'Lar Imóveis', agentImg:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop', img:'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=520&fit=crop', desc:'Kitnet completa e mobiliada no centro de Amparo. Sala-quarto, cozinha equipada, banheiro com box.' },
+    { id:99, type:'casa', title:'Casa para venda, 4 quartos, 2 banheiros', location:'Amparo, São Paulo, Brasil', price:670000, rooms:4, suites:2, area:280, tags:['casa','4 quartos','piscina','condomínio','destaque'], agent:'Studio Três Arquitetura', agentImg:'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=80&h=80&fit=crop', img:'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=520&fit=crop', desc:'Linda casa em condomínio fechado com 280m² de área construída. Sala ampla, cozinha planejada, suíte master com closet, piscina e churrasqueira.', featured:true }
   ];
+  let nextId = 100;
+  let sellerProps = [];
+  let editingId = null;
+  let currentProperty = properties.find(p=>p.featured)||properties[0];
+  let isSeller = false;
+  window.isSeller = false;
+  let chatMode = 'ai';
+  let agentConversationStarted = false;
 
   const reviewsData = {
     'Lar Imóveis':{img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop',rating:4.5,reviews:[
-      {name:'Carlos Mendes',avatar:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=64&h=64&fit=crop',date:'2 semanas atrás',stars:5,text:'Excelente atendimento! Encontraram o apartamento perfeito para mim em apenas 3 dias. Muito profissionais.'},
-      {name:'Juliana Costa',avatar:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=64&h=64&fit=crop',date:'1 mês atrás',stars:4,text:'Boa experiência, corretores atenciosos e pacientes. O imóvel superou as expectativas.'},
-      {name:'Rafael Oliveira',avatar:'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=64&h=64&fit=crop',date:'2 meses atrás',stars:5,text:'Processo muito transparente, sem burocracia. Me ajudaram com toda a documentação. Nota 10!'}
+      {name:'Carlos Mendes',avatar:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=64&h=64&fit=crop',date:'2 sem.',stars:5,text:'Excelente atendimento! Encontraram o apto perfeito em 3 dias.'},
+      {name:'Juliana Costa',avatar:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=64&h=64&fit=crop',date:'1 mês',stars:4,text:'Corretores atenciosos. Imóvel superou expectativas.'},
+      {name:'Rafael Oliveira',avatar:'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=64&h=64&fit=crop',date:'2 meses',stars:5,text:'Processo transparente, sem burocracia. Nota 10!'}
     ]},
     'Porta Aberta':{img:'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop',rating:5.0,reviews:[
-      {name:'Amanda Silva',avatar:'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=64&h=64&fit=crop',date:'1 semana atrás',stars:5,text:'Simplesmente a melhor imobiliária de Alphaville. A cobertura que adquiri é exatamente como anunciada.'},
-      {name:'Thiago Santos',avatar:'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=64&h=64&fit=crop',date:'3 semanas atrás',stars:5,text:'Atendimento premium do início ao fim. Corretores muito bem preparados e educados.'}
+      {name:'Amanda Silva',avatar:'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=64&h=64&fit=crop',date:'1 sem.',stars:5,text:'Melhor imobiliária de Alphaville. Cobertura exatamente como anunciada.'},
+      {name:'Thiago Santos',avatar:'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=64&h=64&fit=crop',date:'3 sem.',stars:5,text:'Atendimento premium do início ao fim.'}
     ]},
     'Chave Nova':{img:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop',rating:4.0,reviews:[
-      {name:'Fernanda Lima',avatar:'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=64&h=64&fit=crop',date:'3 semanas atrás',stars:4,text:'Ótima sala comercial, bem localizada. O corretor foi muito solícito.'},
-      {name:'Eduardo Rocha',avatar:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop',date:'1 mês atrás',stars:4,text:'Boa experiência, o imóvel estava em ótimo estado.'}
+      {name:'Fernanda Lima',avatar:'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=64&h=64&fit=crop',date:'3 sem.',stars:4,text:'Sala comercial bem localizada. Corretor muito solícito.'},
+      {name:'Eduardo Rocha',avatar:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop',date:'1 mês',stars:4,text:'Imóvel em ótimo estado.'}
     ]},
     'Casa & Cia':{img:'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=80&h=80&fit=crop',rating:4.5,reviews:[
-      {name:'Patrícia Alves',avatar:'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=64&h=64&fit=crop',date:'2 semanas atrás',stars:5,text:'Comprei meu terreno com eles e foi tudo muito rápido e seguro.'},
-      {name:'Luciano Dias',avatar:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=64&h=64&fit=crop',date:'1 mês atrás',stars:4,text:'Terreno bem localizado, preço justo. A equipe foi clara e objetiva.'}
+      {name:'Patrícia Alves',avatar:'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=64&h=64&fit=crop',date:'2 sem.',stars:5,text:'Terreno comprado rápido e seguro.'},
+      {name:'Luciano Dias',avatar:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=64&h=64&fit=crop',date:'1 mês',stars:4,text:'Equipe clara e objetiva.'}
     ]},
     'Studio Três':{img:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop',rating:4.5,reviews:[
-      {name:'Marina Farias',avatar:'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=64&h=64&fit=crop',date:'1 semana atrás',stars:5,text:'Casa maravilhosa, exatamente como nas fotos! A Studio Três foi super profissional.'},
-      {name:'Gustavo Martins',avatar:'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=64&h=64&fit=crop',date:'3 semanas atrás',stars:4,text:'Atendimento personalizado e eficiente. O corretor conhecia cada detalhe do imóvel.'}
+      {name:'Marina Farias',avatar:'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=64&h=64&fit=crop',date:'1 sem.',stars:5,text:'Casa maravilhosa, exatamente como nas fotos!'},
+      {name:'Gustavo Martins',avatar:'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=64&h=64&fit=crop',date:'3 sem.',stars:4,text:'Corretor conhecia cada detalhe do imóvel.'}
     ]},
     'Studio Três Arquitetura':{img:'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=80&h=80&fit=crop',rating:4.5,reviews:[
-      {name:'Ricardo Barbosa',avatar:'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=64&h=64&fit=crop',date:'1 semana atrás',stars:5,text:'Casa espetacular! A arquitetura é um show à parte.'},
-      {name:'Camila Souza',avatar:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=64&h=64&fit=crop',date:'2 semanas atrás',stars:4,text:'Imóvel de altíssima qualidade. O processo foi tranquilo.'},
-      {name:'Felipe Augusto',avatar:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop',date:'1 mês atrás',stars:5,text:'Melhor imobiliária que já contratei. Tudo impecável.'}
+      {name:'Ricardo Barbosa',avatar:'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=64&h=64&fit=crop',date:'1 sem.',stars:5,text:'Casa espetacular! Arquitetura é um show.'},
+      {name:'Camila Souza',avatar:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=64&h=64&fit=crop',date:'2 sem.',stars:4,text:'Imóvel de altíssima qualidade.'},
+      {name:'Felipe Augusto',avatar:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop',date:'1 mês',stars:5,text:'Melhor imobiliária que já contratei.'}
     ]}
   };
 
-  // ─── STATE ───
-  let currentProperty = properties.find(p => p.featured) || properties[0];
-  let chatMode = 'ai'; // 'ai' | 'agent'
-  let agentConversationStarted = false;
-
-  // ─── DOM REFS ───
+  // DOM refs
   const feedCards = document.querySelectorAll('.feed-card');
   const feedScroll = document.getElementById('feedScroll');
   const chatMessages = document.getElementById('chatMessages');
@@ -615,7 +733,6 @@ body.no-scroll{overflow:hidden}
   const chatHeaderStatus = document.getElementById('chatHeaderStatus');
   const chatConversations = document.getElementById('chatConversations');
   const chatView = document.getElementById('chatView');
-  const convList = document.getElementById('convList');
   const convLastAi = document.getElementById('convLastAi');
   const convLastAgent = document.getElementById('convLastAgent');
   const chatBack = document.getElementById('chatBack');
@@ -625,161 +742,346 @@ body.no-scroll{overflow:hidden}
   const closeLeftBtn = document.getElementById('closeLeftBtn');
   const shareBtn = document.getElementById('shareBtn');
   const btnTalkToAgent = document.getElementById('btnTalkToAgent');
-
+  const featuredCard = document.getElementById('featuredCard');
+  const sellerPanel = document.getElementById('sellerPanel');
+  const sellerModeToggle = document.getElementById('sellerModeToggle');
+  const modeDivider = document.getElementById('modeDivider');
+  const modeBtns = document.querySelectorAll('.mode-btn');
   const navRobot = document.getElementById('navRobot');
   const navChat = document.getElementById('navChat');
 
-  // ─── RENDER LEFT ───
+  // Seller form refs
+  const sellerListView = document.getElementById('sellerListView');
+  const sellerFormView = document.getElementById('sellerFormView');
+  const sellerList = document.getElementById('sellerList');
+  const sellerCount = document.getElementById('sellerCount');
+  const sellerAddBtn = document.getElementById('sellerAddBtn');
+  const sellerFormBack = document.getElementById('sellerFormBack');
+  const sellerFormTitle = document.getElementById('sellerFormTitle');
+  const sfTipo = document.getElementById('sfTipo');
+  const sfTitulo = document.getElementById('sfTitulo');
+  const sfLocal = document.getElementById('sfLocal');
+  const sfPreco = document.getElementById('sfPreco');
+  const sfQuartos = document.getElementById('sfQuartos');
+  const sfSuites = document.getElementById('sfSuites');
+  const sfArea = document.getElementById('sfArea');
+  const sfImagem = document.getElementById('sfImagem');
+  const sfDesc = document.getElementById('sfDesc');
+  const sfTags = document.getElementById('sfTags');
+  const sfSave = document.getElementById('sfSave');
+  const sfCancel = document.getElementById('sfCancel');
+
+  // Render left
   function renderFeatured(prop) {
     currentProperty = prop;
-    featuredImg.src = prop.img;
-    featuredImg.alt = prop.title;
-    featuredAgentPic.src = prop.agentImg;
-    featuredAgentPic.alt = prop.agent;
+    featuredImg.src = prop.img; featuredImg.alt = prop.title;
+    featuredAgentPic.src = prop.agentImg; featuredAgentPic.alt = prop.agent;
     featuredAgentName.textContent = prop.agent;
     featuredAgentLabel.textContent = 'Imobiliária parceira';
     featuredStars.innerHTML = renderStars(4.5);
     featuredTitle.textContent = prop.title;
     featuredLocation.innerHTML = '<i class="fas fa-map-pin"></i> ' + prop.location;
-    featuredPrice.textContent = 'R$ ' + prop.price.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+    featuredPrice.textContent = 'R$ ' + Number(prop.price).toLocaleString('pt-BR', {minimumFractionDigits:2});
     featuredDesc.textContent = prop.desc;
     const tagMap = {0:['65 m²','2 quartos','1 suíte','Vista','Centro'],1:['200 m²','3 suítes','Cobertura','Luxo','Duplex'],2:['80 m²','Comercial','Centro','2 salas','1 banheiro'],3:['500 m²','Terreno','Loteamento','Infraestrutura','Paulínia'],4:['180 m²','3 quartos','1 suíte','Jardim','Condomínio'],5:['32 m²','1 quarto','Mobiliada','Centro','Kitnet'],99:['280 m²','4 quartos','2 suítes','Piscina','Condomínio']};
-    const tags = tagMap[prop.id] || prop.tags;
+    const tags = tagMap[prop.id] || (typeof prop.tags==='string'?prop.tags.split(',').map(t=>t.trim()):prop.tags) || [];
     featuredTags.innerHTML = tags.map(t => '<span class="tag">' + t + '</span>').join('');
     colLeft.classList.remove('closed');
     appGrid.classList.remove('col-left-hidden');
   }
 
-  function renderStars(rating) {
-    let html = '';
-    for (let i = 1; i <= 5; i++) {
-      if (i <= Math.floor(rating)) html += '<i class="fas fa-star"></i>';
-      else if (i - rating < 1 && i - rating > 0) html += '<i class="fas fa-star-half-alt"></i>';
-      else html += '<i class="fas fa-star empty"></i>';
-    }
-    return html;
-  }
+  function renderStars(r) { let h=''; for(let i=1;i<=5;i++){ if(i<=Math.floor(r)) h+='<i class="fas fa-star"></i>'; else if(i-r<1&&i-r>0) h+='<i class="fas fa-star-half-alt"></i>'; else h+='<i class="fas fa-star empty"></i>'; } return h; }
 
-  // ─── CLOSE LEFT ───
-  closeLeftBtn.addEventListener('click', function() {
-    colLeft.classList.add('closed');
-    appGrid.classList.add('col-left-hidden');
-  });
+  // Close left
+  closeLeftBtn.addEventListener('click', function(){ colLeft.classList.add('closed'); appGrid.classList.add('col-left-hidden'); });
 
-  // ─── SHARE ───
-  shareBtn.addEventListener('click', function() {
+  // Share
+  shareBtn.addEventListener('click', function(){
     const p = currentProperty;
-    const text = p.title + '\n' + p.location + '\nR$ ' + p.price.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) + '\n\n' + p.desc;
-    if (navigator.share) {
-      navigator.share({ title: p.title, text: text }).catch(() => {});
-    } else {
-      const hidden = document.getElementById('shareHidden');
-      hidden.value = text;
-      hidden.select();
-      document.execCommand('copy');
-      showToast('🔗 Link copiado para compartilhar!');
-    }
+    const txt = p.title+'\n'+p.location+'\nR$ '+Number(p.price).toLocaleString('pt-BR',{minimumFractionDigits:2})+'\n\n'+p.desc;
+    if(navigator.share){ navigator.share({title:p.title,text:txt}).catch(()=>{}); }
+    else { const h=document.getElementById('shareHidden'); h.value=txt; h.select(); document.execCommand('copy'); showToast('🔗 Link copiado!'); }
   });
 
-  // ─── FAVORITE ───
-  document.querySelector('.fav-btn')?.addEventListener('click', function() {
-    const icon = this.querySelector('i');
-    icon.classList.toggle('far');
-    icon.classList.toggle('fas');
-    showToast(icon.classList.contains('fas') ? '❤️ Adicionado aos favoritos' : 'Removido dos favoritos');
+  // Favorite
+  document.querySelector('.fav-btn')?.addEventListener('click', function(){
+    const i=this.querySelector('i'); i.classList.toggle('far'); i.classList.toggle('fas');
+    showToast(i.classList.contains('fas')?'❤️ Adicionado aos favoritos':'Removido dos favoritos');
   });
 
-  // ─── CLICK FEED CARD ───
+  // Click feed card
   feedCards.forEach(card => {
-    card.addEventListener('click', function(e) {
-      if (e.target.closest('.match-badge')) return;
+    card.addEventListener('click', function(e){
+      if(e.target.closest('.match-badge')) return;
       const id = parseInt(this.dataset.id);
-      const prop = properties.find(p => p.id === id);
-      if (!prop) return;
+      const prop = [...properties, ...sellerProps].find(p => p.id === id);
+      if(!prop) return;
       renderFeatured(prop);
-      feedCards.forEach(c => c.classList.remove('active-card'));
+      feedCards.forEach(c=>c.classList.remove('active-card'));
       this.classList.add('active-card');
     });
   });
 
-  // ─── SEARCH ───
-  searchInput.addEventListener('input', function() {
+  // Search
+  searchInput.addEventListener('input', function(){
     const q = this.value.trim().toLowerCase();
-    searchClear.style.display = q ? 'block' : 'none';
-    let visibleCount = 0;
-    feedCards.forEach(card => {
-      const match = !q || card.textContent.toLowerCase().includes(q);
-      card.classList.toggle('hidden', !match);
-      if (match) visibleCount++;
-    });
-    const existing = feedScroll.querySelector('.feed-empty');
-    if (visibleCount === 0 && q) {
-      if (!existing) {
-        const empty = document.createElement('div');
-        empty.className = 'feed-empty';
-        empty.innerHTML = '<i class="fas fa-search"></i><p>Nenhum imóvel encontrado para "<strong>' + q + '</strong>"</p>';
-        feedScroll.appendChild(empty);
-      }
-    } else if (existing) existing.remove();
+    searchClear.style.display = q?'block':'none';
+    let v = 0;
+    feedCards.forEach(c => { const m = !q || c.textContent.toLowerCase().includes(q); c.classList.toggle('hidden',!m); if(m) v++; });
+    const ex = feedScroll.querySelector('.feed-empty');
+    if(v===0&&q){ if(!ex){ const e=document.createElement('div'); e.className='feed-empty'; e.innerHTML='<i class="fas fa-search"></i><p>Nenhum imóvel encontrado para "<strong>'+q+'</strong>"</p>'; feedScroll.appendChild(e); } }
+    else if(ex) ex.remove();
   });
-  searchClear.addEventListener('click', function() {
-    searchInput.value = '';
-    searchClear.style.display = 'none';
-    feedCards.forEach(c => c.classList.remove('hidden'));
-    const empty = feedScroll.querySelector('.feed-empty');
-    if (empty) empty.remove();
+  searchClear.addEventListener('click', function(){
+    searchInput.value=''; searchClear.style.display='none';
+    feedCards.forEach(c=>c.classList.remove('hidden'));
+    const ex = feedScroll.querySelector('.feed-empty'); if(ex) ex.remove();
     searchInput.focus();
   });
 
-  // ─── STARS → REVIEWS ───
+  // Reviews
   const modalOverlay = document.getElementById('reviewsModal');
   const modalClose = document.getElementById('modalClose');
   const modalAgencyImg = document.getElementById('modalAgencyImg');
   const modalAgencyName = document.getElementById('modalAgencyName');
   const modalAgencyRating = document.getElementById('modalAgencyRating');
   const modalReviewsList = document.getElementById('modalReviewsList');
-
-  function openReviews(agencyName) {
-    const data = reviewsData[agencyName];
-    if (!data) { showToast('Nenhuma avaliação disponível.'); return; }
-    modalAgencyImg.src = data.img;
-    modalAgencyName.textContent = agencyName;
-    modalAgencyRating.innerHTML = renderStars(data.rating) + ' <span style="margin-left:6px;font-weight:600;">' + data.rating.toFixed(1) + '</span>';
-    modalReviewsList.innerHTML = data.reviews.map(r =>
-      '<div class="review-item"><div class="review-header"><img class="review-avatar" src="'+r.avatar+'" alt="'+r.name+'"><span class="review-name">'+r.name+'</span><span class="review-date">'+r.date+'</span></div><div class="review-stars">'+renderStars(r.stars)+'</div><p class="review-text">'+r.text+'</p></div>'
-    ).join('');
-    modalOverlay.classList.add('open');
-    document.body.classList.add('no-scroll');
+  function openReviews(name){
+    const d = reviewsData[name]; if(!d){ showToast('Nenhuma avaliação disponível.'); return; }
+    modalAgencyImg.src=d.img; modalAgencyName.textContent=name;
+    modalAgencyRating.innerHTML = renderStars(d.rating)+' <span style="margin-left:6px;font-weight:600;">'+d.rating.toFixed(1)+'</span>';
+    modalReviewsList.innerHTML = d.reviews.map(r=>'<div class="review-item"><div class="review-header"><img class="review-avatar" src="'+r.avatar+'" alt="'+r.name+'"><span class="review-name">'+r.name+'</span><span class="review-date">'+r.date+'</span></div><div class="review-stars">'+renderStars(r.stars)+'</div><p class="review-text">'+r.text+'</p></div>').join('');
+    modalOverlay.classList.add('open'); document.body.classList.add('no-scroll');
   }
-  featuredStars.addEventListener('click', function() {
-    openReviews(featuredAgentName.textContent);
-  });
-  modalClose.addEventListener('click', function() {
-    modalOverlay.classList.remove('open');
-    document.body.classList.remove('no-scroll');
-  });
-  modalOverlay.addEventListener('click', function(e) {
-    if (e.target === this) { modalOverlay.classList.remove('open'); document.body.classList.remove('no-scroll'); }
+  featuredStars.addEventListener('click', function(){ openReviews(featuredAgentName.textContent); });
+  modalClose.addEventListener('click', function(){ modalOverlay.classList.remove('open'); document.body.classList.remove('no-scroll'); });
+  modalOverlay.addEventListener('click', function(e){ if(e.target===this){ modalOverlay.classList.remove('open'); document.body.classList.remove('no-scroll'); } });
+
+  // ─── SELLER MODE ───
+  function showSellerMode(show) {
+    if(show) {
+      featuredCard.style.display = 'none';
+      sellerPanel.classList.remove('hidden');
+      appGrid.classList.add('seller-mode');
+      sellerModeToggle.style.display = 'flex';
+      modeDivider.style.display = 'block';
+      renderSellerList();
+    } else {
+      featuredCard.style.display = 'block';
+      sellerPanel.classList.add('hidden');
+      appGrid.classList.remove('seller-mode');
+    }
+  }
+
+  function enterSellerView() {
+    showSellerMode(false);
+    colLeft.classList.remove('closed');
+    appGrid.classList.remove('col-left-hidden');
+  }
+
+  function enterSellerManage() {
+    showSellerMode(true);
+    // Show list view
+    sellerListView.style.display = 'block';
+    sellerFormView.style.display = 'none';
+    renderSellerList();
+  }
+
+  modeBtns.forEach(btn => {
+    btn.addEventListener('click', function(){
+      modeBtns.forEach(b=>b.classList.remove('active'));
+      this.classList.add('active');
+      if(this.dataset.mode === 'view') enterSellerView();
+      else enterSellerManage();
+    });
   });
 
-  // ─── CHAT SYSTEM ───
+  // ─── SELLER CRUD ───
+  function renderSellerList() {
+    if(sellerProps.length === 0) {
+      sellerList.innerHTML = '<div class="seller-empty"><i class="fas fa-plus-circle"></i><p>Nenhum imóvel cadastrado.<br>Clique em "Adicionar" para anunciar.</p></div>';
+      sellerCount.textContent = '(0)';
+      return;
+    }
+    sellerCount.textContent = '('+sellerProps.length+')';
+    sellerList.innerHTML = sellerProps.map(p => {
+      const img = p.img || 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=120&h=90&fit=crop';
+      const price = 'R$ '+Number(p.price).toLocaleString('pt-BR',{minimumFractionDigits:2});
+      return '<div class="seller-item" data-id="'+p.id+'">'+
+        '<img class="seller-item-img" src="'+img+'" alt="">'+
+        '<div class="seller-item-info"><div class="seller-item-title">'+p.title+'</div><div class="seller-item-price">'+price+' · '+p.location+'</div></div>'+
+        '<div class="seller-item-actions">'+
+          '<button class="edit-btn" data-id="'+p.id+'" title="Editar"><i class="fas fa-pen"></i></button>'+
+          '<button class="del-btn" data-id="'+p.id+'" title="Excluir"><i class="fas fa-trash"></i></button>'+
+        '</div></div>';
+    }).join('');
+
+    // Attach edit/del handlers
+    sellerList.querySelectorAll('.edit-btn').forEach(b => {
+      b.addEventListener('click', function(e){ e.stopPropagation(); editSellerProp(parseInt(this.dataset.id)); });
+    });
+    sellerList.querySelectorAll('.del-btn').forEach(b => {
+      b.addEventListener('click', function(e){ e.stopPropagation(); deleteSellerProp(parseInt(this.dataset.id)); });
+    });
+    sellerList.querySelectorAll('.seller-item').forEach(item => {
+      item.addEventListener('click', function(){
+        const id = parseInt(this.dataset.id);
+        const p = sellerProps.find(sp => sp.id === id);
+        if(p) { renderFeatured(p); showToast('📋 Detalhes do imóvel carregados'); }
+      });
+    });
+  }
+
+  function openSellerForm(editData) {
+    sellerListView.style.display = 'none';
+    sellerFormView.style.display = 'block';
+    if(editData) {
+      sellerFormTitle.textContent = 'Editar Imóvel';
+      sfTipo.value = editData.type;
+      sfTitulo.value = editData.title;
+      sfLocal.value = editData.location;
+      sfPreco.value = editData.price;
+      sfQuartos.value = editData.rooms;
+      sfSuites.value = editData.suites;
+      sfArea.value = editData.area;
+      sfImagem.value = editData.img || '';
+      sfDesc.value = editData.desc;
+      sfTags.value = (editData.tags && Array.isArray(editData.tags)) ? editData.tags.join(', ') : '';
+      editingId = editData.id;
+      sfSave.textContent = 'Atualizar Imóvel';
+    } else {
+      sellerFormTitle.textContent = 'Novo Imóvel';
+      sfTipo.value = 'casa';
+      sfTitulo.value = '';
+      sfLocal.value = '';
+      sfPreco.value = '';
+      sfQuartos.value = '';
+      sfSuites.value = '';
+      sfArea.value = '';
+      sfImagem.value = 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&h=520&fit=crop';
+      sfDesc.value = '';
+      sfTags.value = '';
+      editingId = null;
+      sfSave.textContent = 'Salvar Imóvel';
+    }
+  }
+
+  function editSellerProp(id) {
+    const p = sellerProps.find(sp => sp.id === id);
+    if(p) openSellerForm(p);
+  }
+
+  function deleteSellerProp(id) {
+    if(!confirm('Excluir este imóvel?')) return;
+    sellerProps = sellerProps.filter(p => p.id !== id);
+    rebuildFeed();
+    renderSellerList();
+    if(sellerProps.length===0 && currentProperty && currentProperty.id===id) {
+      renderFeatured(properties.find(p=>p.featured)||properties[0]);
+    }
+    showToast('🗑️ Imóvel excluído');
+  }
+
+  function rebuildFeed() {
+    // Remove seller cards from feed
+    feedCards.forEach(c => {
+      if(c.dataset.seller) { c.remove(); }
+    });
+    // Add seller cards
+    sellerProps.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'feed-card seller-card';
+      card.dataset.id = p.id;
+      card.dataset.seller = 'true';
+      const price = 'R$ '+Number(p.price).toLocaleString('pt-BR',{minimumFractionDigits:2});
+      card.innerHTML = '<div class="match-badge">meu</div>'+
+        '<img class="feed-img" src="'+(p.img||'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=220&h=180&fit=crop')+'" alt="">'+
+        '<div class="feed-content">'+
+          '<div class="feed-agent"><img class="feed-agent-pic" src="https://ui-avatars.com/api/?name=Vendedor&background=2e3340&color=fff&size=44" alt=""><span class="feed-agent-name">Meu Anúncio</span></div>'+
+          '<div class="feed-title">'+p.title+'</div>'+
+          '<div class="feed-location">'+p.location+'</div>'+
+          '<div class="feed-bottom"><span class="feed-price">'+price+'</span><div class="feed-stars">'+renderStars(5)+'</div></div>'+
+        '</div>';
+      card.addEventListener('click', function(){
+        feedCards.forEach(c=>c.classList.remove('active-card'));
+        this.classList.add('active-card');
+        renderFeatured(p);
+      });
+      feedScroll.appendChild(card);
+    });
+  }
+
+  sellerAddBtn.addEventListener('click', function(){ openSellerForm(null); });
+  sellerFormBack.addEventListener('click', function(){ sellerFormView.style.display='none'; sellerListView.style.display='block'; });
+  sfCancel.addEventListener('click', function(){ sellerFormView.style.display='none'; sellerListView.style.display='block'; });
+
+  sfSave.addEventListener('click', function(){
+    const tipo = sfTipo.value;
+    const titulo = sfTitulo.value.trim();
+    const local = sfLocal.value.trim();
+    const preco = parseFloat(sfPreco.value);
+    const quartos = parseInt(sfQuartos.value)||0;
+    const suites = parseInt(sfSuites.value)||0;
+    const area = parseFloat(sfArea.value)||0;
+    const imagem = sfImagem.value.trim();
+    const desc = sfDesc.value.trim();
+    const tagsStr = sfTags.value.trim();
+
+    if(!titulo){ showToast('⚠️ Digite o título do anúncio'); return; }
+    if(!local){ showToast('⚠️ Digite a localização'); return; }
+    if(!preco||preco<=0){ showToast('⚠️ Digite um preço válido'); return; }
+
+    const tags = tagsStr ? tagsStr.split(',').map(t=>t.trim()).filter(Boolean) : [];
+
+    if(editingId) {
+      const idx = sellerProps.findIndex(p => p.id === editingId);
+      if(idx>=0) {
+        sellerProps[idx] = {...sellerProps[idx], type:tipo, title:titulo, location:local, price:preco, rooms:quartos, suites:suites, area:area, img:imagem||sellerProps[idx].img, desc:desc, tags:tags};
+      }
+      rebuildFeed();
+      renderSellerList();
+      showToast('✅ Imóvel atualizado com sucesso!');
+    } else {
+      const newProp = {
+        id: nextId++,
+        type: tipo,
+        title: titulo,
+        location: local,
+        price: preco,
+        rooms: quartos,
+        suites: suites,
+        area: area,
+        img: imagem || 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&h=520&fit=crop',
+        desc: desc || 'Imóvel anunciado na Viva Imóveis.',
+        tags: tags,
+        agent: 'Meu Anúncio',
+        agentImg: 'https://ui-avatars.com/api/?name=Vendedor&background=2e3340&color=fff&size=80',
+        seller: true
+      };
+      sellerProps.push(newProp);
+      rebuildFeed();
+      renderSellerList();
+      showToast('🏡 Imóvel cadastrado com sucesso!');
+    }
+    sellerFormView.style.display='none';
+    sellerListView.style.display='block';
+  });
+
+  // ─── CHAT ───
   function setChatMode(mode) {
     chatMode = mode;
     chatConversations.style.display = 'none';
     chatView.style.display = 'flex';
-
-    if (mode === 'ai') {
+    if(mode === 'ai') {
       chatHeaderPic.src = 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=80&h=80&fit=crop';
       chatHeaderName.innerHTML = 'Ana Beatriz <span class="chat-tag">· IA</span>';
       chatHeaderStatus.textContent = 'Online · Assistente inteligente';
-      chatHeaderStatus.className = 'chat-header-status';
       chatInput.placeholder = 'Descreva o imóvel que você procura...';
     } else {
       const p = currentProperty;
       chatHeaderPic.src = p.agentImg;
-      chatHeaderName.innerHTML = p.agent.split(' ')[0] + ' <span class="chat-tag">· Corretor(a)</span>';
+      chatHeaderName.innerHTML = (p.agent||'Corretor').split(' ')[0] + ' <span class="chat-tag">· Corretor(a)</span>';
       chatHeaderStatus.textContent = 'Online · Respondendo...';
-      chatHeaderStatus.className = 'chat-header-status';
       chatInput.placeholder = 'Digite sua mensagem para o corretor...';
     }
   }
@@ -787,81 +1089,56 @@ body.no-scroll{overflow:hidden}
   function showConversationList() {
     chatConversations.style.display = 'flex';
     chatView.style.display = 'none';
-    // update conversation list items
-    document.querySelectorAll('.conv-item').forEach(el => el.classList.remove('active'));
-    const activeItem = document.querySelector('.conv-item[data-chat="' + chatMode + '"]');
-    if (activeItem) activeItem.classList.add('active');
+    document.querySelectorAll('.conv-item').forEach(el=>el.classList.remove('active'));
+    const a = document.querySelector('.conv-item[data-chat="'+chatMode+'"]');
+    if(a) a.classList.add('active');
   }
 
-  // Nav back button
   chatBack.addEventListener('click', showConversationList);
 
-  // Nav robot → AI chat
-  navRobot.addEventListener('click', function() {
+  navRobot.addEventListener('click', function(){
     setChatMode('ai');
-    navRobot.classList.add('active');
-    navChat.classList.remove('active');
-    // scroll chat to bottom
-    setTimeout(() => chatMessages.scrollTop = chatMessages.scrollHeight, 50);
+    navRobot.classList.add('active'); navChat.classList.remove('active');
+    setTimeout(()=>chatMessages.scrollTop=chatMessages.scrollHeight,50);
   });
 
-  // Nav chat → conversation list
-  navChat.addEventListener('click', function() {
+  navChat.addEventListener('click', function(){
     showConversationList();
-    navChat.classList.add('active');
-    navRobot.classList.remove('active');
+    navChat.classList.add('active'); navRobot.classList.remove('active');
   });
 
-  // Click conversation item
   document.querySelectorAll('.conv-item').forEach(item => {
-    item.addEventListener('click', function() {
-      const chat = this.dataset.chat;
-      setChatMode(chat);
-      document.querySelectorAll('.conv-item').forEach(el => el.classList.remove('active'));
+    item.addEventListener('click', function(){
+      setChatMode(this.dataset.chat);
+      document.querySelectorAll('.conv-item').forEach(el=>el.classList.remove('active'));
       this.classList.add('active');
-      setTimeout(() => chatMessages.scrollTop = chatMessages.scrollHeight, 50);
+      setTimeout(()=>chatMessages.scrollTop=chatMessages.scrollHeight,50);
     });
   });
 
-  // ─── FALAR COM CORRETOR ───
-  btnTalkToAgent.addEventListener('click', function() {
-    // Switch to agent chat
+  btnTalkToAgent.addEventListener('click', function(){
     setChatMode('agent');
-    navChat.classList.remove('active');
-    navRobot.classList.remove('active');
-
-    // Auto-send property reference if not sent yet
-    if (!agentConversationStarted) {
+    navChat.classList.remove('active'); navRobot.classList.remove('active');
+    if(!agentConversationStarted) {
       agentConversationStarted = true;
       const p = currentProperty;
-      const price = 'R$ ' + p.price.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
-      const msg = 'Olá! Tenho interesse no imóvel:<br><div class="prop-ref"><i class="fas fa-home"></i> <strong>' + p.title + '</strong><br>' + p.location + ' · ' + price + '</div><br>Poderiam me passar mais informações?';
-
+      const price = 'R$ '+Number(p.price).toLocaleString('pt-BR',{minimumFractionDigits:2});
       setTimeout(() => {
-        const div = document.createElement('div');
-        div.className = 'msg agent';
-        const now = new Date();
-        const time = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
-        div.innerHTML = msg + '<div class="msg-time">' + time + '</div>';
-        chatMessages.appendChild(div);
+        const d = document.createElement('div'); d.className='msg agent';
+        const now=new Date(); const t=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+        d.innerHTML = 'Olá! Tenho interesse no imóvel:<br><div class="prop-ref"><i class="fas fa-home"></i> <strong>'+p.title+'</strong><br>'+p.location+' · '+price+'</div><br>Poderiam me passar mais informações?'+'<div class="msg-time">'+t+'</div>';
+        chatMessages.appendChild(d);
         chatMessages.scrollTop = chatMessages.scrollHeight;
-
         convLastAgent.textContent = 'Online · Conversa iniciada';
-
-        // Update conv list preview
-        const agentConvItem = document.querySelector('.conv-item[data-chat="agent"] .conv-last');
-        if (agentConvItem) agentConvItem.textContent = 'Tenho interesse no imóvel: ' + p.title;
+        const ci = document.querySelector('.conv-item[data-chat="agent"] .conv-last');
+        if(ci) ci.textContent = 'Tenho interesse no imóvel: '+p.title;
       }, 500);
-    } else {
-      // Just switch to agent chat
     }
-    setTimeout(() => chatMessages.scrollTop = chatMessages.scrollHeight, 100);
+    setTimeout(()=>chatMessages.scrollTop=chatMessages.scrollHeight,100);
   });
 
-  // ─── CHAT MESSAGING ───
-  function normalize(text) {
-    return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
-  }
+  // Chat messaging & AI
+  function normalize(t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim(); }
   const synonymMap = {
     'apartamento':['apto','ap','flat','studio'],'casa':['residencia','sobrado','vila'],
     'cobertura':['penthouse','duplex'],'kitnet':['kitchenette','kit','loft','conjugado'],
@@ -872,53 +1149,47 @@ body.no-scroll{overflow:hidden}
     'centro':['central','regiao central'],'campinas':['campinas'],'amparo':['amparo'],
     'alphaville':['barueri'],'jaguariuna':['jaguariuna','jaguariúna'],'paulinia':['paulinia','paulínia']
   };
-  function expandTerms(text) {
-    const words = normalize(text).split(/\s+/); const expanded = new Set();
-    words.forEach(w => { if(w.length<2) return; expanded.add(w);
-      for(const[key,syns] of Object.entries(synonymMap)){ if(w===key||syns.includes(w)){ expanded.add(key); syns.forEach(s=>expanded.add(s)); } }
-    }); return expanded;
+  function expandTerms(t){
+    const w=normalize(t).split(/\s+/); const e=new Set();
+    w.forEach(w=>{if(w.length<2)return; e.add(w); for(const[k,s]of Object.entries(synonymMap)){if(w===k||s.includes(w)){e.add(k);s.forEach(x=>e.add(x));}}});
+    return e;
   }
-  function scoreProperty(terms, prop) {
-    let score = 0; const text = normalize(prop.title+' '+prop.location+' '+prop.tags.join(' '));
-    terms.forEach(term => {
-      if(text.includes(term)) score+=10;
-      const nm = term.match(/^(\d+)$/);
-      if(nm){ const n=parseInt(nm[1]); if(prop.rooms===n) score+=20; if(prop.suites===n) score+=15; }
-      if((term.includes('barato')||term.includes('economico'))&&prop.price<=200000) score+=15;
-      if((term.includes('luxo')||term.includes('caro'))&&prop.price>=500000) score+=15;
-      if(normalize(prop.location).includes(term)) score+=15;
-      if(prop.type===term) score+=20;
-    }); if(prop.featured) score+=3; return score;
+  function scoreProperty(terms,prop){
+    let s=0; const t=normalize(prop.title+' '+prop.location+' '+(Array.isArray(prop.tags)?prop.tags.join(' '):prop.tags||''));
+    terms.forEach(term=>{
+      if(t.includes(term)) s+=10;
+      const nm=term.match(/^(\d+)$/);
+      if(nm){const n=parseInt(nm[1]);if(prop.rooms===n)s+=20;if(prop.suites===n)s+=15;}
+      if((term.includes('barato')||term.includes('economico'))&&prop.price<=200000) s+=15;
+      if((term.includes('luxo')||term.includes('caro'))&&prop.price>=500000) s+=15;
+      if(normalize(prop.location).includes(term)) s+=15;
+      if(prop.type===term) s+=20;
+    }); if(prop.featured) s+=3; return s;
   }
-  function findMatches(text) {
-    const terms = expandTerms(text);
-    const scored = properties.map(p=>({...p,score:scoreProperty(terms,p)}));
+  function findMatches(t){
+    const terms=expandTerms(t);
+    const allProps = [...properties, ...sellerProps];
+    const scored=allProps.map(p=>({...p,score:scoreProperty(terms,p)}));
     scored.sort((a,b)=>b.score-a.score);
-    const max = Math.max(...scored.map(s=>s.score),1);
+    const max=Math.max(...scored.map(s=>s.score),1);
     return scored.filter(p=>p.score>0).map(p=>({...p,pct:Math.round((p.score/max)*100)}));
   }
-  function updateFeed(matches) {
-    const matchedIds = new Set(matches.map(m=>m.id));
-    const matchScores = {}; matches.forEach(m=>{ matchScores[m.id]=m.pct; });
-    feedCards.forEach(card => {
-      const id = parseInt(card.dataset.id); card.classList.remove('matched','matched-high');
-      if(matchedIds.has(id)){
-        const pct = matchScores[id]||0;
-        card.classList.add(pct>=70?'matched-high':'matched');
-        const badge = card.querySelector('.match-badge');
-        if(badge) badge.textContent = pct>=70 ? pct+'% match' : (pct>=40 ? pct+'% match' : pct+'%');
-      } else { const badge = card.querySelector('.match-badge'); if(badge) badge.textContent='match'; }
+  function updateFeed(matches){
+    const ids=new Set(matches.map(m=>m.id));
+    const scores={}; matches.forEach(m=>{scores[m.id]=m.pct;});
+    document.querySelectorAll('.feed-card').forEach(card=>{
+      const id=parseInt(card.dataset.id); card.classList.remove('matched','matched-high');
+      if(ids.has(id)){const p=scores[id]||0;card.classList.add(p>=70?'matched-high':'matched');const b=card.querySelector('.match-badge');if(b) b.textContent=p>=70?p+'% match':(p>=40?p+'% match':p+'%');}
+      else{const b=card.querySelector('.match-badge');if(b&&!card.dataset.seller)b.textContent='match';}
     });
   }
-  function generateResponse(text, matches) {
+  function generateResponse(t,matches){
     if(matches.length===0){
-      const tips = ['tente especificar o tipo (casa, apto, kitnet)','diga quantos quartos você precisa','informe uma cidade ou bairro','defina uma faixa de preço'];
+      const tips=['tente especificar o tipo (casa, apto, kitnet)','diga quantos quartos você precisa','informe uma cidade ou bairro','defina uma faixa de preço'];
       return 'Não encontrei imóveis com esses termos. 🤔<br><br>Para melhores resultados, '+tips[Math.floor(Math.random()*tips.length)]+'.<br><br>Ex: <em>"casa 3 quartos em Campinas até R$ 500 mil"</em>';
     }
-    const top = matches.slice(0,3);
-    const count = matches.length;
-    const best = top[0]?.pct||0;
-    let r = '';
+    const top=matches.slice(0,3); const count=matches.length; const best=top[0]?.pct||0;
+    let r='';
     if(count===1) r='Encontrei **1 imóvel** que combina com você! 🎯 Dê uma olhada no feed ao lado →';
     else if(best>=80) r='Achei **'+count+' imóveis** — os melhores estão destacados no feed! ⚡';
     else r='Separei **'+count+' imóveis** no feed ao lado 👇';
@@ -926,121 +1197,222 @@ body.no-scroll{overflow:hidden}
     return r;
   }
 
-  function addMessage(html, sender) {
-    const div = document.createElement('div');
-    div.className = 'msg ' + sender;
-    const now = new Date();
-    const time = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
-    div.innerHTML = html + '<div class="msg-time">' + time + '</div>';
-    chatMessages.appendChild(div);
-    chatMessages.scrollTop = chatMessages.scrollHeight;
+  function addMessage(html,sender){
+    const d=document.createElement('div'); d.className='msg '+sender;
+    const n=new Date(); const t=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+    d.innerHTML=html+'<div class="msg-time">'+t+'</div>';
+    chatMessages.appendChild(d); chatMessages.scrollTop=chatMessages.scrollHeight;
   }
 
-  function handleUserMessage() {
-    const text = chatInput.value.trim();
-    if (!text) return;
-    addMessage(text, 'user');
-    chatInput.value = '';
-
-    if (chatMode === 'ai') {
-      const typing = document.createElement('div');
-      typing.className = 'msg agent'; typing.id = 'typingIndicator';
-      typing.style.fontStyle = 'italic'; typing.style.color = 'var(--gray-400)';
-      typing.textContent = 'Analisando sua busca';
-      chatMessages.appendChild(typing);
-      chatMessages.scrollTop = chatMessages.scrollHeight;
-      let di = 0;
-      const dot = setInterval(() => { di=(di+1)%4; typing.textContent='Analisando sua busca'+['','.','..','...'][di]; }, 350);
-      setTimeout(() => {
+  function handleUserMessage(){
+    const text=chatInput.value.trim(); if(!text) return;
+    addMessage(text,'user'); chatInput.value='';
+    if(chatMode==='ai'){
+      const typing=document.createElement('div'); typing.className='msg agent'; typing.id='typingIndicator';
+      typing.style.fontStyle='italic'; typing.style.color='var(--gray-400)'; typing.textContent='Analisando sua busca';
+      chatMessages.appendChild(typing); chatMessages.scrollTop=chatMessages.scrollHeight;
+      let di=0; const dot=setInterval(()=>{di=(di+1)%4; typing.textContent='Analisando sua busca'+['','.','..','...'][di];},350);
+      setTimeout(()=>{
         clearInterval(dot); typing.remove();
-        const matches = findMatches(text);
-        updateFeed(matches);
-        addMessage(generateResponse(text, matches), 'agent');
-        convLastAi.textContent = 'Última busca: "' + text.substring(0,40) + (text.length>40?'...':'') + '"';
-      }, 1200 + Math.random() * 600);
+        const matches=findMatches(text); updateFeed(matches);
+        addMessage(generateResponse(text,matches),'agent');
+        convLastAi.textContent='Última busca: "'+text.substring(0,40)+(text.length>40?'...':'')+'"';
+      },1200+Math.random()*600);
     } else {
-      // Agent chat - auto reply
-      setTimeout(() => {
-        const replies = ['Obrigado pelo interesse! Vou verificar os detalhes e já retorno.','Claro! Deixe-me consultar as informações atualizadas.','Ótimo! Vou preparar mais detalhes sobre este imóvel.','Recebi sua mensagem! Em breve lhe darei retorno.'];
-        addMessage(replies[Math.floor(Math.random()*replies.length)], 'agent');
-        const agentConvItem = document.querySelector('.conv-item[data-chat="agent"] .conv-last');
-        if (agentConvItem) agentConvItem.textContent = text.substring(0,45) + (text.length>45?'...':'');
-      }, 800 + Math.random() * 700);
+      setTimeout(()=>{
+        const replies=['Obrigado! Vou verificar os detalhes e já retorno.','Claro! Deixe-me consultar as informações atualizadas.','Ótimo! Vou preparar mais detalhes.','Recebi! Em breve lhe darei retorno.'];
+        addMessage(replies[Math.floor(Math.random()*replies.length)],'agent');
+        const ci=document.querySelector('.conv-item[data-chat="agent"] .conv-last');
+        if(ci) ci.textContent=text.substring(0,45)+(text.length>45?'...':'');
+      },800+Math.random()*700);
     }
   }
 
-  chatSend.addEventListener('click', handleUserMessage);
-  chatInput.addEventListener('keydown', function(e) {
-    if (e.key === 'Enter') handleUserMessage();
-  });
+  chatSend.addEventListener('click',handleUserMessage);
+  chatInput.addEventListener('keydown',function(e){if(e.key==='Enter')handleUserMessage();});
 
-  // ─── TOAST ───
-  function showToast(msg) {
-    const el = document.getElementById('toast');
-    el.textContent = msg; el.classList.add('show');
-    clearTimeout(el._timer);
-    el._timer = setTimeout(() => el.classList.remove('show'), 3000);
-  }
-  window.showToast = showToast;
+  // Toast
+  function showToast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(el._timer); el._timer=setTimeout(()=>el.classList.remove('show'),3000); }
+  window.showToast=showToast;
 
   // ─── LOGIN ───
-  const overlay = document.getElementById('loginOverlay');
-  const loginBtn = document.getElementById('loginBtn');
-  const loginError = document.getElementById('loginError');
-  const emailInput = document.getElementById('loginEmail');
-  const passInput = document.getElementById('loginPassword');
-  const roleBtns = document.querySelectorAll('.role-btn');
-  const vendedorFields = document.getElementById('vendedorFields');
-  const subRoleBtns = document.querySelectorAll('.sub-role-btn');
-  const extraField = document.getElementById('extraField');
-  const extraLabel = document.getElementById('extraLabel');
-  const extraInput = document.getElementById('extraInput');
-  const navAvatar = document.getElementById('navAvatar');
+  const overlay=document.getElementById('loginOverlay');
+  const loginBtn=document.getElementById('loginBtn');
+  const loginError=document.getElementById('loginError');
+  const emailInput=document.getElementById('loginEmail');
+  const passInput=document.getElementById('loginPassword');
+  const roleBtns=document.querySelectorAll('.role-btn');
+  const vendedorFields=document.getElementById('vendedorFields');
+  const subRoleBtns=document.querySelectorAll('.sub-role-btn');
+  const extraField=document.getElementById('extraField');
+  const extraLabel=document.getElementById('extraLabel');
+  const extraInput=document.getElementById('extraInput');
+  const navAvatar=document.getElementById('navAvatar');
 
-  let selectedRole = 'contratante';
-  let selectedSubRole = 'corretor';
+  let selectedRole='contratante'; let selectedSubRole='corretor';
 
-  roleBtns.forEach(btn => {
-    btn.addEventListener('click', function() {
+  roleBtns.forEach(btn=>{
+    btn.addEventListener('click',function(){
       roleBtns.forEach(b=>b.classList.remove('active'));
       this.classList.add('active'); selectedRole=this.dataset.role;
-      vendedorFields.style.display = selectedRole==='vendedor'?'block':'none';
+      vendedorFields.style.display=selectedRole==='vendedor'?'block':'none';
       loginError.textContent='';
     });
   });
-  subRoleBtns.forEach(btn => {
-    btn.addEventListener('click', function() {
+  subRoleBtns.forEach(btn=>{
+    btn.addEventListener('click',function(){
       subRoleBtns.forEach(b=>b.classList.remove('active'));
       this.classList.add('active'); selectedSubRole=this.dataset.subrole;
-      extraLabel.textContent = selectedSubRole==='corretor'?'Nº CRECI':'CNPJ';
-      extraInput.placeholder = selectedSubRole==='corretor'?'Ex: 123456':'Ex: 00.000.000/0001-00';
+      extraLabel.textContent=selectedSubRole==='corretor'?'Nº CRECI':'CNPJ';
+      extraInput.placeholder=selectedSubRole==='corretor'?'Ex: 123456':'Ex: 00.000.000/0001-00';
       extraField.classList.add('show'); loginError.textContent='';
     });
   });
 
-  loginBtn.addEventListener('click', function() {
-    const email = emailInput.value.trim();
-    const pass = passInput.value.trim();
-    if(!email){ loginError.textContent='Digite seu email.'; return; }
-    if(!pass){ loginError.textContent='Digite sua senha.'; return; }
+  loginBtn.addEventListener('click',function(){
+    const email=emailInput.value.trim();
+    const pass=passInput.value.trim();
+    if(!email){loginError.textContent='Digite seu email.';return;}
+    if(!pass){loginError.textContent='Digite sua senha.';return;}
     if(selectedRole==='vendedor'&&!extraInput.value.trim()){
-      loginError.textContent = selectedSubRole==='corretor'?'Digite seu CRECI.':'Digite seu CNPJ.'; return;
+      loginError.textContent=selectedSubRole==='corretor'?'Digite seu CRECI.':'Digite seu CNPJ.';return;
     }
-    loginError.textContent=''; loginBtn.textContent='Entrando...'; loginBtn.disabled=true;
-    setTimeout(() => {
+    loginError.textContent='';loginBtn.textContent='Entrando...';loginBtn.disabled=true;
+    isSeller = selectedRole === 'vendedor';
+    setTimeout(()=>{
       overlay.classList.add('hidden'); document.body.classList.remove('no-scroll');
-      loginBtn.textContent='Entrar'; loginBtn.disabled=false;
-      const name = email.split('@')[0]||'Usuário';
+      loginBtn.textContent='Entrar';loginBtn.disabled=false;
+      const name=email.split('@')[0]||'Usuário';
       navAvatar.src='https://ui-avatars.com/api/?name='+encodeURIComponent(name)+'&background=2e3340&color=fff&size=72';
-      const role = selectedRole==='contratante'?'Contratante':(selectedSubRole==='corretor'?'Corretor':'Empresa');
+      const role=selectedRole==='contratante'?'Contratante':(selectedSubRole==='corretor'?'Corretor':'Empresa');
       showToast('Bem-vindo, '+name+'! Logado como '+role+'. 🏡');
-      chatMessages.scrollTop = chatMessages.scrollHeight;
-    }, 1200);
+      chatMessages.scrollTop=chatMessages.scrollHeight;
+
+      if(isSeller) {
+        window.isSeller = true;
+        sellerModeToggle.style.display = 'flex';
+        modeDivider.style.display = 'block';
+        enterSellerView();
+        showToast('Modo vendedor ativo · Use "Gerenciar" para cadastrar imóveis');
+        // Show mobile seller btn
+        const mbS = document.getElementById('mbSeller');
+        if(mbS) mbS.style.display = 'flex';
+      } else {
+        window.isSeller = false;
+        sellerModeToggle.style.display = 'none';
+        modeDivider.style.display = 'none';
+        showSellerMode(false);
+        const mbS = document.getElementById('mbSeller');
+        if(mbS) mbS.style.display = 'none';
+      }
+    },1200);
   });
-  [emailInput, passInput, extraInput].forEach(f => {
-    f.addEventListener('keydown', function(e) { if(e.key==='Enter') loginBtn.click(); });
+
+  [emailInput,passInput,extraInput].forEach(f=>{
+    f.addEventListener('keydown',function(e){if(e.key==='Enter')loginBtn.click();});
   });
+
+  // ─── MOBILE KEYBOARD AVOIDANCE ───
+  if('visualViewport' in window) {
+    let vh = window.innerHeight;
+    window.visualViewport.addEventListener('resize', function() {
+      const diff = vh - window.visualViewport.height;
+      const chatCard = document.querySelector('.chat-card');
+      if(chatCard && diff > 100) {
+        chatCard.style.height = (window.visualViewport.height - 80) + 'px';
+        chatCard.scrollIntoView({ block: 'nearest' });
+        setTimeout(() => {
+          const msgs = document.getElementById('chatMessages');
+          if(msgs) msgs.scrollTop = msgs.scrollHeight;
+        }, 100);
+      } else if(chatCard) {
+        chatCard.style.height = '';
+      }
+    });
+  }
+
+  // ─── TOUCH IMPROVEMENTS ───
+  document.addEventListener('touchstart', function(){}, {passive:true});
+  // Prevent zoom on double tap for better UX
+  let lastTouchEnd = 0;
+  document.addEventListener('touchend', function(e) {
+    const now = Date.now();
+    if(now - lastTouchEnd <= 300) e.preventDefault();
+    lastTouchEnd = now;
+  }, {passive:false});
+
+  // Smooth scroll for feed on mobile
+  const feedScrollEl = document.getElementById('feedScroll');
+  if(feedScrollEl) {
+    feedScrollEl.addEventListener('touchstart', function(){}, {passive:true});
+  }
 })();
 </script>
+
+<!-- ─── MOBILE BOTTOM NAV ─── -->
+<nav class="mobile-bottom-nav" id="mobileBottomNav">
+  <button class="active" data-mb="home" id="mbHome"><i class="fas fa-home"></i><span>Início</span></button>
+  <button data-mb="search" id="mbSearch"><i class="fas fa-search"></i><span>Buscar</span></button>
+  <button data-mb="chat" id="mbChat"><i class="far fa-comment-dots"></i><span>Chat</span></button>
+  <button data-mb="seller" id="mbSeller" style="display:none"><i class="fas fa-pen"></i><span>Gerenciar</span></button>
+  <button data-mb="profile"><i class="far fa-user"></i><span>Perfil</span></button>
+</nav>
+
+<script>
+(function() {
+  // Mobile bottom nav
+  const mbNav = document.getElementById('mobileBottomNav');
+  const mbHome = document.getElementById('mbHome');
+  const mbSearch = document.getElementById('mbSearch');
+  const mbChat = document.getElementById('mbChat');
+  const mbSeller = document.getElementById('mbSeller');
+
+  const mbActivate = window.mbActivate = function(btn) {
+    mbNav.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+    if(btn) btn.classList.add('active');
+  };
+
+  mbHome.addEventListener('click', function() {
+    mbActivate(this);
+    document.querySelector('.app')?.scrollIntoView({ behavior: 'smooth' });
+    if(window.isSeller) {
+      const viewBtn = document.querySelector('.mode-btn[data-mode="view"]');
+      if(viewBtn) viewBtn.click();
+    }
+  });
+
+  mbSearch.addEventListener('click', function() {
+    mbActivate(this);
+    document.getElementById('searchInput')?.focus();
+    document.querySelector('.app')?.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  mbChat.addEventListener('click', function() {
+    mbActivate(this);
+    const chatCard = document.querySelector('.chat-card');
+    if(chatCard) chatCard.scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => document.getElementById('chatInput')?.focus(), 500);
+    const navChatBtn = document.getElementById('navChat');
+    if(navChatBtn) navChatBtn.click();
+  });
+
+  mbSeller.addEventListener('click', function() {
+    mbActivate(this);
+    const manageBtn = document.querySelector('.mode-btn[data-mode="manage"]');
+    if(manageBtn) manageBtn.click();
+    document.querySelector('.app')?.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Profile button
+  const mbProfile = mbNav.querySelector('[data-mb="profile"]');
+  if(mbProfile) {
+    mbProfile.addEventListener('click', function() {
+      mbActivate(this);
+      showToast('👤 Perfil do usuário');
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
